@@ -14,12 +14,18 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/pageMeta";
+import { softwareApplication } from "@/lib/structuredData";
+import { APPS } from "../projects";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "러닝뷰 | 마라톤 일정 · 실시간 응원 · 크루 관리",
   description:
     "마라톤 대회 일정, 실시간 대회 응원, 페이스 계획, 기록 인증, 크루 관리, 러닝 연구소까지 한 앱에 담은 러닝 앱. App Store와 Google Play에서 받아보세요.",
-};
+  path: "/running-view",
+});
+
+const APP_INFO = APPS.find((a) => a.href === "/running-view")!;
 
 // 주요 기능 (= 스토어 설명과 같은 실제 기능 — 2026-10-31 앱 이름 변경·훈련 기록·AI 코치 삭제 반영).
 //   존댓말 통일 (= 절대 규칙 4번).
@@ -93,6 +99,22 @@ export default function RunningViewPage() {
     <>
       <Header />
       <main className="flex-1">
+        {/* 구조화 데이터: 이 앱이 무엇인지 기계가 읽는 형태로. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              softwareApplication({
+                name: APP_INFO.name,
+                description: APP_INFO.desc,
+                category: "HealthApplication",
+                icon: APP_INFO.icon!,
+                screenshot: APP_INFO.shot!,
+                slug: "runningview",
+              }),
+            ),
+          }}
+        />
         {/* ── Hero (= 출시 / 강조색으로 통일) ── */}
         <section className="px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16 pb-8 sm:pb-12">
           <div className="max-w-[1200px] mx-auto">

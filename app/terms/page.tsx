@@ -4,6 +4,7 @@ import { LegalLayout } from "@/components/LegalLayout";
 export const metadata: Metadata = {
   title: "이용약관",
   description: "퀀트뷰 이용약관",
+  alternates: { canonical: "https://lbh939.com/terms" },
 };
 
 export default function TermsPage() {

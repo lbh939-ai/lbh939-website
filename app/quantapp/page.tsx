@@ -4,11 +4,17 @@ import Link from "next/link";
 import { ArrowLeft, Download, Brain, Droplet, Bell, Target, FolderHeart, Send, ArrowRight } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/pageMeta";
+import { softwareApplication } from "@/lib/structuredData";
+import { APPS } from "../projects";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "퀀트뷰 | 미국·한국 주식 AI 분석 도구",
   description: "AI 종합 분석, 물타기 분석, 오늘의 신호, 승률 확률, 포트폴리오 관리까지. 미국·한국 주식 투자자를 위한 AI 분석 앱.",
-};
+  path: "/quantapp",
+});
+
+const APP_INFO = APPS.find((a) => a.href === "/quantapp")!;
 
 const SCREENSHOTS = [
   "/screenshots/quantapp/KakaoTalk_20260512_221024186.jpg",
@@ -77,6 +83,22 @@ export default function QuantappPage() {
     <>
       <Header />
       <main className="flex-1">
+        {/* 구조화 데이터: 이 앱이 무엇인지 기계가 읽는 형태로. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              softwareApplication({
+                name: APP_INFO.name,
+                description: APP_INFO.desc,
+                category: "FinanceApplication",
+                icon: APP_INFO.icon!,
+                screenshot: APP_INFO.shot!,
+                slug: "quantview",
+              }),
+            ),
+          }}
+        />
         {/* ── Hero ── */}
         <section className="px-4 sm:px-6 lg:px-12 pt-10 sm:pt-16 pb-8 sm:pb-12">
           <div className="max-w-[1200px] mx-auto">

@@ -4,6 +4,7 @@ import { LegalLayout } from "@/components/LegalLayout";
 export const metadata: Metadata = {
   title: "계정 삭제 요청",
   description: "퀀트뷰 계정 삭제 요청 안내",
+  alternates: { canonical: "https://lbh939.com/account-delete" },
 };
 
 export default function AccountDeletePage() {

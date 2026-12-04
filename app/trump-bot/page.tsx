@@ -13,12 +13,14 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "트럼프봇 | 트럼프의 새 글을 한국어로, 실시간으로",
   description:
     "트럼프의 트루스소셜 새 글을 실시간으로 감지해 한국어로 번역, 텔레그램으로 보내주는 봇. 사진이 포함된 글도 함께 번역해 전달하는 초대 기반 비공개 봇.",
-};
+  path: "/trump-bot",
+});
 
 // 핵심 기능 (= 작업 지시서 검증된 사실 안 실제 구현 기능 기반).
 //   실시간 감지 / 한국어 번역 / 사진 포함 글 전달 / 텔레그램 전송 / 꼭 필요한 글만.

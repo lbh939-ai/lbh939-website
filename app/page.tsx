@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +10,18 @@ import { BuildRoute } from "@/components/BuildRoute";
 import { Phone } from "@/components/Phone";
 import { LoadEarly } from "@/components/LoadEarly";
 import { APPS, LAB, CONTACTS, EMAIL, SOCIALS, type Project } from "./projects";
+import { buildPageMetadata } from "@/lib/pageMeta";
+import { person, website } from "@/lib/structuredData";
+
+// 홈 메타데이터: canonical · 페이지 고유 og:title/description/url. og:image 는 app/opengraph-image.tsx.
+export const metadata: Metadata = buildPageMetadata({
+  title: "lbh939 | 직접 쓰려고 만드는 1인 개발자",
+  description:
+    "1인 개발자 lbh939의 앱 포트폴리오. 주식 AI 분석 앱 '퀀트뷰', 러닝 앱 '러닝뷰'와 봇들을 소개합니다.",
+  path: "/",
+  // 루트 layout 의 title 템플릿("%s | lbh939")이 두 번 붙지 않게 그대로 쓴다.
+  absoluteTitle: true,
+});
 
 // 선언문: 스크롤하면 한 단어씩 또렷해진다 (app/globals.css "2 선언문").
 //   문단 = 줄 목록. "직접 만듭니다." 는 한 덩어리로 묶어 끝말이 갈라지지 않게 한다.
@@ -54,6 +67,11 @@ export default function Home() {
     <>
       <Header />
       <main className="flex-1">
+        {/* 구조화 데이터: 사람(임병하=lbh939=bbing_he) + 사이트. 화면에는 보이지 않는다. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([person(), website()]) }}
+        />
         {/* ── 1 첫 화면: 제목 + 실제 앱 화면 두 대 ── */}
         <section className="hero-stage flex min-h-[calc(100svh-3.25rem)] flex-col items-center overflow-hidden px-5 pt-14 text-center sm:px-6 sm:pt-20">
           <div className="hero-away hero-in w-full max-w-[980px]">

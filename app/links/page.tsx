@@ -17,6 +17,8 @@ export const metadata: Metadata = {
     url: "https://lbh939.com/links",
     siteName: "lbh939",
   },
+  // 같은 페이지가 여러 주소(중복 호스트)로 잡히지 않게 정본 주소를 밝힌다.
+  alternates: { canonical: "https://lbh939.com/links" },
 };
 
 /**
