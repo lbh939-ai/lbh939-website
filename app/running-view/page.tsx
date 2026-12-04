@@ -16,6 +16,7 @@ import {
   Radio,
   Timer,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { buildPageMetadata } from "@/lib/pageMeta";
@@ -40,7 +41,9 @@ const SPECS = [
 ];
 
 // 주요 기능 (= 스토어 소개 글·업데이트 안내와 같은, 실제로 동작하는 기능만).
-const FEATURES = [
+type Feature = { icon: LucideIcon; title: string; desc: string; wide?: boolean };
+
+const FEATURES: Feature[] = [
   {
     icon: MapPinned,
     title: "실시간 대회 응원",

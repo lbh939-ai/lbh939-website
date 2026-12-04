@@ -18,6 +18,7 @@ import {
   MessagesSquare,
   ListChecks,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { buildPageMetadata } from "@/lib/pageMeta";
@@ -53,7 +54,9 @@ const SPECS = [
 ];
 
 // 핵심 기능 (= 스토어 소개 글과 같은, 실제로 동작하는 기능만).
-const FEATURES = [
+type Feature = { icon: LucideIcon; title: string; desc: string; wide?: boolean };
+
+const FEATURES: Feature[] = [
   {
     icon: Brain,
     title: "AI 종합 분석",
