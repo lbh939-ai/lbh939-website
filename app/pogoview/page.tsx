@@ -187,12 +187,22 @@ export default function PogoviewPage() {
         <section className="px-4 pb-12 sm:px-6 sm:pb-16 lg:px-12">
           <div className="mx-auto max-w-[1200px]">
             <BrowserFrame
+              src="/shots/pogoview-mobile.jpg"
+              alt="포고뷰 휴대폰 화면: 12월 4일 오늘의 이벤트와 마감 표시"
+              domain="pogo.lbh939.com"
+              width={780}
+              height={1688}
+              sizes="100vw"
+              className="sm:hidden"
+            />
+            <BrowserFrame
               src="/shots/pogoview-calendar.jpg"
               alt="포고뷰 달력 화면: 2026년 12월 이벤트 달력과 오른쪽 오늘의 이벤트 목록"
               domain="pogo.lbh939.com"
               width={1800}
               height={931}
               sizes="(min-width: 1200px) 1200px, 100vw"
+              className="hidden sm:block"
             />
             <p className="mt-3 text-center text-[13px] text-[var(--secondary)]">
               PC에서는 한 달을 펼침면으로, 휴대폰에서는 날짜별 목록으로 봅니다.

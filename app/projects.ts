@@ -21,6 +21,8 @@ export type Project = {
   status: string;
   /** 실제 앱 화면 (public/shots, 원본 출처는 DESIGN.md "이미지 출처"). */
   shot?: string;
+  /** 휴대폰 화면에서 보여 줄 세로 화면 (웹 서비스는 가로 화면이 작아 글씨가 안 보인다). */
+  shotMobile?: string;
 };
 
 export const APPS: Project[] = [
@@ -57,6 +59,7 @@ export const SERVICES: Project[] = [
     live: "https://pogo.lbh939.com",
     status: "운영 중",
     shot: "/shots/pogoview-calendar.jpg",
+    shotMobile: "/shots/pogoview-mobile.jpg",
   },
 ];
 

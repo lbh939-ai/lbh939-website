@@ -376,6 +376,18 @@ function ServiceTile({ service }: { service: Project }) {
           </div>
         </div>
 
+        {/* 휴대폰에서는 세로 화면(= 실제 폰 화면)을, 넓은 화면에서는 달력 펼침면을 보여 준다. */}
+        {service.shotMobile && (
+          <BrowserFrame
+            src={service.shotMobile}
+            alt="포고뷰 휴대폰 화면: 12월 4일 오늘의 이벤트와 마감 표시"
+            domain="pogo.lbh939.com"
+            width={780}
+            height={1688}
+            sizes="100vw"
+            className="max-h-[440px] overflow-hidden sm:hidden"
+          />
+        )}
         <BrowserFrame
           src={service.shot!}
           alt="포고뷰 달력 화면: 2026년 12월 이벤트 달력과 오른쪽 오늘의 이벤트 목록"
@@ -383,6 +395,7 @@ function ServiceTile({ service }: { service: Project }) {
           width={1800}
           height={931}
           sizes="(min-width: 1024px) 500px, 100vw"
+          className="hidden sm:block"
         />
       </div>
     </article>

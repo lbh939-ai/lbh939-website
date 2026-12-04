@@ -306,14 +306,14 @@ export default function QuantappPage() {
               {SCREENSHOTS.map((shot, i) => (
                 <div
                   key={shot.src}
-                  className="w-[60%] shrink-0 snap-start overflow-hidden rounded-[20px] border border-[var(--card-border)] bg-[var(--card-bg)] sm:w-[260px]"
+                  className="aspect-[9/17] w-[60%] shrink-0 snap-start overflow-hidden rounded-[20px] border border-[var(--card-border)] bg-[var(--card-bg)] sm:w-[260px]"
                 >
                   <Image
                     src={shot.src}
                     alt={shot.alt}
                     width={shot.width}
                     height={shot.height}
-                    className="h-auto w-full"
+                    className="h-full w-full object-cover object-top"
                     priority={i < 2}
                     sizes="(min-width: 640px) 260px, 60vw"
                   />
