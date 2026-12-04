@@ -49,7 +49,7 @@ const SCREENSHOTS: { src: string; alt: string; width: number; height: number }[]
 const SPECS = [
   { label: "플랫폼", value: "iOS · Android" },
   { label: "가격", value: "무료 · 광고 포함" },
-  { label: "AI 분석", value: "광고 한 번에 한 번" },
+  { label: "AI 분석", value: "광고 1회 시청 시 1회" },
   { label: "언어", value: "한국어" },
 ];
 
@@ -373,7 +373,7 @@ export default function QuantappPage() {
           <div className="mx-auto max-w-[1200px] text-center">
             <h2 className="mb-4 text-2xl font-bold sm:text-3xl">지금 다운로드</h2>
             <p className="mx-auto mb-8 max-w-xl text-sm text-[var(--secondary)] sm:text-base">
-              Android · iOS에서 무료로 받으실 수 있습니다.
+              Android · iOS에서 무료로 받으실 수 있습니다.{" "}
               <br className="hidden sm:block" />
               AI 분석은 광고 한 번 보면 누구나 쓸 수 있고, PRO·MAX 구독은 광고 없이 바로 봅니다.
             </p>
