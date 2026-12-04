@@ -12,7 +12,6 @@ import {
   UsersRound,
   FlaskConical,
   Footprints,
-  Users,
   Flag,
   Radio,
   Timer,
@@ -81,12 +80,7 @@ const FEATURES = [
   {
     icon: Footprints,
     title: "러닝화 체계도",
-    desc: "회사별·용도별(레이싱·템포·데일리·쿠션·안정화·트레일)로 지금 나오는 러닝화를 한눈에 봅니다.",
-  },
-  {
-    icon: Users,
-    title: "커뮤니티",
-    desc: "전국 러너들과 후기와 정보, 꿀팁을 나눕니다.",
+    desc: "회사별·용도별(레이싱·템포·데일리·쿠션·안정화·트레일)로 지금 나오는 러닝화를 한눈에 봅니다. 전국 러너들과 후기와 정보를 나누는 커뮤니티도 있습니다.",
   },
 ];
 
