@@ -154,7 +154,7 @@ export default function PogoviewPage() {
             </div>
 
             <p className="mb-8 max-w-3xl text-base leading-relaxed text-[var(--secondary)] sm:text-lg">
-              포켓몬 GO 공식을 16개 언어판에서 매일 모읍니다. 어느 언어판에 올라왔는지로 지역을 가려내고, 현지 시각을
+              포켓몬 GO 공식 공지를 16개 언어판에서 매일 모읍니다. 어느 언어판에 올라왔는지로 지역을 가려내고, 현지 시각을
               한국 시간으로 바꿔서, 오늘 무엇을 하고 무엇이 마감인지 한 화면에 정리합니다.
             </p>
 
