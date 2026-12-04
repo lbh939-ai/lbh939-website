@@ -1,0 +1,33 @@
+# lbh939
+
+> 임병하(lbh939)가 혼자 기획·개발·배포하는 앱과 봇을 소개하는 공식 사이트입니다.
+> 직접 쓰려고 만든 도구를 App Store와 Google Play에 출시해 운영하고 있습니다.
+> 사이트: https://lbh939.com
+
+## 앱
+
+- [퀀트뷰](https://lbh939.com/quantapp): 한국·미국 주식 AI 분석과 시장 지표.
+  - App Store: https://apps.apple.com/app/id6775523997
+  - Google Play: https://play.google.com/store/apps/details?id=com.lbh939.quantapp
+- [러닝뷰](https://lbh939.com/running-view): 마라톤 일정, 실시간 응원, 크루 관리.
+  - App Store: https://apps.apple.com/app/id6784309240
+  - Google Play: https://play.google.com/store/apps/details?id=com.lbh939.runningview
+
+## 봇
+
+- [텔레그램 봇](https://lbh939.com/telegram-bot): 퀀트뷰의 분석을 텔레그램에서 받는 봇. 초대 기반 비공개.
+- [카카오톡 봇](https://lbh939.com/kakao-bot): 단톡방에서 시세, 환율, 코인, 유튜브 요약을 답해주는 봇. 초대 기반 비공개.
+- [트럼프봇](https://lbh939.com/trump-bot): 트럼프의 새 글을 한국어로 번역해 보내주는 봇. 초대 기반 비공개.
+
+## 만든 사람
+
+- 이름: 임병하 (사이트·SNS 표기: lbh939 / bbing_he / 스토어 개발자명: BYEONGHA LIM)
+- 하는 일: 1인 개발자 — 기획·개발·배포·운영을 혼자 합니다.
+- GitHub: https://github.com/lbh939-ai
+- Instagram: https://www.instagram.com/bbing_he/
+- Threads: https://www.threads.com/@bbing_he
+
+## 연락
+
+- 메일: lbh939@gmail.com
+- 앱 문의: 카카오톡 채널 https://pf.kakao.com/_CAIxbX
