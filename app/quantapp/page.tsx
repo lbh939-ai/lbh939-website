@@ -225,7 +225,7 @@ export default function QuantappPage() {
             <p className="text-sm sm:text-base text-[var(--secondary)] mb-8 max-w-xl mx-auto">
               Android · iOS에서 무료로 받아볼 수 있습니다.
               <br className="hidden sm:block" />
-              가입 시 AI 분석 3회 무료 제공.
+              광고 시청 후 AI 분석 무료 제공.
             </p>
             <div className="flex justify-center">
               <DownloadButtons size="lg" />
