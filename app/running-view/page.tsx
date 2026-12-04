@@ -113,7 +113,8 @@ const TECH_STACK = ["Flutter", "Dart", "Python FastAPI", "SQLite", "Claude"];
 //   Play 패키지: com.lbh939.runningview (android/app/build.gradle.kts applicationId)
 //   App Store ID: 6784309240
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.lbh939.runningview";
-const APP_STORE_URL = "https://apps.apple.com/app/id6784309240";
+// 한국 스토어 전용 앱이라 국가 코드(/kr/)를 고정해야 해외 IP 에서 404 가 나지 않는다.
+const APP_STORE_URL = "https://apps.apple.com/kr/app/id6784309240";
 
 function DownloadButtons({ size = "sm" }: { size?: "sm" | "lg" }) {
   const padding = size === "lg" ? "px-7 py-3.5" : "px-6 py-3";

@@ -19,7 +19,8 @@ export const TARGETS: Record<string, DownloadTarget> = {
     landing: "/quantapp",
   },
   runningview: {
-    ios: "https://apps.apple.com/app/id6784309240",
+    // 러닝뷰는 한국 스토어에만 있어 국가 코드가 없으면 해외 IP 에서 404 가 난다 → /kr/ 고정.
+    ios: "https://apps.apple.com/kr/app/id6784309240",
     android: "https://play.google.com/store/apps/details?id=com.lbh939.runningview",
     // 러닝뷰는 사이트 내부 경로가 아니라 외부 웹버전 도메인으로 보낸다.
     landing: "https://runningview.lbh939.com",

@@ -10,7 +10,7 @@
   - App Store: https://apps.apple.com/app/id6775523997
   - Google Play: https://play.google.com/store/apps/details?id=com.lbh939.quantapp
 - [러닝뷰](https://lbh939.com/running-view): 마라톤 일정, 실시간 대회 응원, 구간별 페이스 계획, 기록 인증과 뱃지, 크루 관리, 러닝 연구소, 러닝화 체계도, 커뮤니티.
-  - App Store: https://apps.apple.com/app/id6784309240
+  - App Store: https://apps.apple.com/kr/app/id6784309240
   - Google Play: https://play.google.com/store/apps/details?id=com.lbh939.runningview
 
 ## 웹 서비스

@@ -72,7 +72,7 @@ quantview 전용으로 있던 로직을 다운로드 라우트 공용 모듈로 
   → 리팩터링 후 quantview OG 이미지·메타·리다이렉트 모두 이전과 동일함을 재확인(회귀 없음).
 
 ## 러닝뷰 확정값
-- iOS: https://apps.apple.com/app/id6784309240
+- iOS: https://apps.apple.com/kr/app/id6784309240
 - Android(Play): com.lbh939.runningview
 - 데스크톱/기타 폴백: https://runningview.lbh939.com (외부 웹버전 도메인 — 내부 경로 아님)
 - 아이콘: `public/runningview-icon.png` (../running_view iOS AppIcon 1024 원본, 파란 RV 로고)
@@ -90,7 +90,7 @@ quantview 전용으로 있던 로직을 다운로드 라우트 공용 모듈로 
 - og:image = `https://lbh939.com/download/runningview/opengraph-image` (metadataBase 적용).
 - OG 이미지 1200×630 렌더, 한글(러닝뷰/러너를 위한 올인원 마라톤 앱) 정상, 실제 RV 아이콘 임베드, #0064FF 언더바.
 - 기기 분기(리다이렉트=폴백 버튼 동일 target 검증):
-  - iPhone → apps.apple.com/app/id6784309240
+  - iPhone → apps.apple.com/kr/app/id6784309240
   - Android → play.google.com/...com.lbh939.runningview
   - Desktop → https://runningview.lbh939.com (브라우저 실측 이동 확인 — 외부 URL 정상)
 - quantview 회귀 확인: 데스크톱 → /quantapp 정상 이동(브라우저 실측), OG 이미지 이전과 동일.
