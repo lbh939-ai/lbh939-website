@@ -6,7 +6,7 @@
 
 ## 앱
 
-- [퀀트뷰](https://lbh939.com/quantapp): 한국·미국 주식 AI 분석과 시장 지표. AI 종합 분석(목표가·손절가·손익비, 조건별 행동 계획), 증시 히트맵, 공포탐욕지수, 승률 분석, 섹터 로테이션, 포트폴리오, 실적·경제 일정, 가격·급등락 알림, 소원나무 광장. AI 분석은 광고 한 번에 한 번.
+- [퀀트뷰](https://lbh939.com/quantapp): 한국·미국 주식 AI 분석과 시장 지표. AI 종합 분석(목표가·손절가·손익비, 조건별 행동 계획), 증시 히트맵, 공포탐욕지수, 승률 분석, 섹터 로테이션, 포트폴리오, 실적·경제 일정, 가격·급등락 알림, 소원나무 광장. AI 분석은 광고 1회 시청 시 1회.
   - App Store: https://apps.apple.com/app/id6775523997
   - Google Play: https://play.google.com/store/apps/details?id=com.lbh939.quantapp
 - [러닝뷰](https://lbh939.com/running-view): 마라톤 일정, 실시간 대회 응원, 구간별 페이스 계획, 기록 인증과 뱃지, 크루 관리, 러닝 연구소, 러닝화 체계도, 커뮤니티.
