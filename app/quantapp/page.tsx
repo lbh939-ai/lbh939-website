@@ -34,14 +34,14 @@ export const metadata: Metadata = buildPageMetadata({
 const APP_INFO = APPS.find((a) => a.href === "/quantapp")!;
 
 // 실제 앱 화면 (= 2026-12 스토어에 올린 스크린샷에서 앱 화면만 잘라 낸 것, public/screenshots/quantapp/app-*).
-const SCREENSHOTS: { src: string; alt: string }[] = [
-  { src: "/screenshots/quantapp/app-01.jpg", alt: "퀀트뷰 시장 화면: S&P 500 섹터 히트맵과 주요 지수" },
-  { src: "/screenshots/quantapp/app-02.jpg", alt: "퀀트뷰 AI 종합 분석 화면: 사는 자리 판정과 목표가·손절가" },
-  { src: "/screenshots/quantapp/app-05.jpg", alt: "퀀트뷰 시장 지표 화면: 미국·한국·암호화폐 공포탐욕지수" },
-  { src: "/screenshots/quantapp/app-08.jpg", alt: "퀀트뷰 일정 화면: CPI·고용 같은 경제지표 일정" },
-  { src: "/screenshots/quantapp/app-04.jpg", alt: "퀀트뷰 가격 알림 화면: 목표 가격을 걸어 두는 창" },
-  { src: "/screenshots/quantapp/app-03.jpg", alt: "퀀트뷰 소원나무 광장 화면: 캐릭터들이 모여 소원을 비는 광장" },
-  { src: "/screenshots/quantapp/app-06.jpg", alt: "퀀트뷰 종목 화면: 폴더로 정리한 관심종목 목록" },
+const SCREENSHOTS: { src: string; alt: string; width: number; height: number }[] = [
+  { src: "/screenshots/quantapp/app-01.jpg", alt: "퀀트뷰 시장 화면: S&P 500 섹터 히트맵과 주요 지수", width: 838, height: 1594 },
+  { src: "/screenshots/quantapp/app-02.jpg", alt: "퀀트뷰 AI 종합 분석 화면: 사는 자리 판정과 목표가·손절가", width: 838, height: 1594 },
+  { src: "/screenshots/quantapp/app-05.jpg", alt: "퀀트뷰 시장 지표 화면: 미국·한국·암호화폐 공포탐욕지수", width: 838, height: 1594 },
+  { src: "/screenshots/quantapp/app-08.jpg", alt: "퀀트뷰 일정 화면: CPI·고용 같은 경제지표 일정", width: 838, height: 1594 },
+  { src: "/screenshots/quantapp/app-04.jpg", alt: "퀀트뷰 가격 알림 화면: 목표 가격을 걸어 두는 창", width: 708, height: 1594 },
+  { src: "/screenshots/quantapp/app-03.jpg", alt: "퀀트뷰 소원나무 광장 화면: 캐릭터들이 모여 소원을 비는 광장", width: 838, height: 1391 },
+  { src: "/screenshots/quantapp/app-06.jpg", alt: "퀀트뷰 종목 화면: 폴더로 정리한 관심종목 목록", width: 838, height: 1594 },
 ];
 
 // 한눈에 보는 스펙 (스토어 표기·코드에서 확인한 사실만).
@@ -308,8 +308,8 @@ export default function QuantappPage() {
                   <Image
                     src={shot.src}
                     alt={shot.alt}
-                    width={838}
-                    height={1594}
+                    width={shot.width}
+                    height={shot.height}
                     className="h-auto w-full"
                     priority={i < 2}
                     sizes="(min-width: 640px) 260px, 60vw"

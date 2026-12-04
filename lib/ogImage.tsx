@@ -91,8 +91,8 @@ export async function renderAppOgImage({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: 72,
-          padding: "0 110px",
+          gap: 64,
+          padding: "0 96px",
           background: "#fcfcfd",
           fontFamily: "Wanted Sans",
         }}
@@ -105,16 +105,17 @@ export async function renderAppOgImage({
           height={280}
           alt=""
           style={{
+            flexShrink: 0,
             borderRadius: 64,
             border: "1px solid #d8dbe2",
             boxShadow: "0 12px 40px rgba(0,0,0,0.10)",
           }}
         />
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: 660, minWidth: 0 }}>
           <div style={{ fontSize: 100, fontWeight: 700, color: "#16181d", letterSpacing: -3, lineHeight: 1.1 }}>
             {appName}
           </div>
-          <div style={{ fontSize: 42, fontWeight: 500, color: "#5f6470", marginTop: 22 }}>{subtitle}</div>
+          <div style={{ fontSize: 42, fontWeight: 500, color: "#5f6470", marginTop: 22, lineHeight: 1.4 }}>{subtitle}</div>
           <div style={{ width: 104, height: 10, borderRadius: 5, background: accent, marginTop: 34 }} />
           <div style={{ display: "flex", fontSize: 30, fontWeight: 500, color: "#5f6470", marginTop: 30 }}>
             {footnote}

@@ -193,7 +193,6 @@ export default function PogoviewPage() {
               width={1800}
               height={931}
               sizes="(min-width: 1200px) 1200px, 100vw"
-              className="ring-[var(--card-border)]"
             />
             <p className="mt-3 text-center text-[13px] text-[var(--secondary)]">
               PC에서는 한 달을 펼침면으로, 휴대폰에서는 날짜별 목록으로 봅니다.
