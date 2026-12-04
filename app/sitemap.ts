@@ -8,7 +8,7 @@ import type { MetadataRoute } from "next";
  *  크롤러 입장에서는 무엇이 실제로 바뀌었는지 알 수 없었다.)
  * 내용을 고치면 해당 상수를 그 날짜로 올린다.
  */
-const CONTENT_UPDATED = new Date("2026-12-04"); // 홈·앱·봇·링크 (이번 SEO/GEO 수정 반영일)
+const CONTENT_UPDATED = new Date("2026-12-04"); // 홈·앱·봇·포고뷰·링크 (앱 현황 반영일)
 const LEGAL_UPDATED = new Date("2026-11-20"); // 개인정보처리방침·이용약관·계정 삭제 안내
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/kakao-bot`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/trump-bot`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/running-view`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/pogoview`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/privacy`, lastModified: LEGAL_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: LEGAL_UPDATED, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/account-delete`, lastModified: LEGAL_UPDATED, changeFrequency: "yearly", priority: 0.3 },

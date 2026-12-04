@@ -1,17 +1,22 @@
 # lbh939
 
-> 임병하(lbh939)가 혼자 기획·개발·배포하는 앱과 봇을 소개하는 공식 사이트입니다.
-> 직접 쓰려고 만든 도구를 App Store와 Google Play에 출시해 운영하고 있습니다.
+> 임병하(lbh939)가 혼자 기획·개발·배포·운영하는 앱과 봇, 웹 서비스를 소개하는 공식 사이트입니다.
+> 직접 쓰려고 만든 도구를 App Store와 Google Play에 출시해 운영하고, 웹 서비스도 직접 만들어 돌리고 있습니다.
 > 사이트: https://lbh939.com
 
 ## 앱
 
-- [퀀트뷰](https://lbh939.com/quantapp): 한국·미국 주식 AI 분석과 시장 지표.
+- [퀀트뷰](https://lbh939.com/quantapp): 한국·미국 주식 AI 분석과 시장 지표. AI 종합 분석(목표가·손절가·손익비, 조건별 행동 계획), 증시 히트맵, 공포탐욕지수, 승률 분석, 섹터 로테이션, 포트폴리오, 실적·경제 일정, 가격·급등락 알림, 소원나무 광장. AI 분석은 광고 한 번에 한 번.
   - App Store: https://apps.apple.com/app/id6775523997
   - Google Play: https://play.google.com/store/apps/details?id=com.lbh939.quantapp
-- [러닝뷰](https://lbh939.com/running-view): 마라톤 일정, 실시간 응원, 크루 관리.
+- [러닝뷰](https://lbh939.com/running-view): 마라톤 일정, 실시간 대회 응원, 구간별 페이스 계획, 기록 인증과 뱃지, 크루 관리, 러닝 연구소, 러닝화 체계도, 커뮤니티.
   - App Store: https://apps.apple.com/app/id6784309240
   - Google Play: https://play.google.com/store/apps/details?id=com.lbh939.runningview
+
+## 웹 서비스
+
+- [포고뷰](https://lbh939.com/pogoview): 포켓몬 GO 이벤트 다이어리. 공식 공지 16개 언어판을 매일 모아 한국 시간(KST)으로 정리하고, 어느 언어판에 올라왔는지로 지역을 판정해 지역 한정 이벤트까지 보여 줍니다. 이벤트 달력·오늘·이번 주·목록·도감·연구소 화면이 있고, 로그인하지 않아도 모두 볼 수 있습니다.
+  - 사이트: https://pogo.lbh939.com
 
 ## 봇
 
@@ -21,8 +26,8 @@
 
 ## 만든 사람
 
-- 이름: 임병하 (사이트·SNS 표기: lbh939 / bbing_he / 스토어 개발자명: BYEONGHA LIM)
-- 하는 일: 1인 개발자 — 기획·개발·배포·운영을 혼자 합니다.
+- 이름: 임병하 (사이트·SNS 표기: lbh939 / bbing_he / 스토어 개발자명: BYEONGHA LIM / 강하스튜디오)
+- 하는 일: 1인 개발자 — 기획·디자인·개발·배포·운영을 혼자 합니다.
 - GitHub: https://github.com/lbh939-ai
 - Instagram: https://www.instagram.com/bbing_he/
 - Threads: https://www.threads.com/@bbing_he

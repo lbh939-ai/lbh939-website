@@ -104,7 +104,7 @@ export function BuildRoute() {
         <div className="text-center">
           <p aria-hidden className="built-count text-[72px] sm:text-[104px] font-bold leading-none tabular-nums tracking-[-0.04em]" />
           <h2 className="mt-2 text-[19px] sm:text-[24px] font-semibold text-[var(--inverse-secondary)]">
-            지금까지 만든 것<span className="sr-only"> 5개</span>
+            지금까지 만든 것<span className="sr-only"> 앱과 봇 다섯 개</span>
           </h2>
         </div>
         {/* 폭 기준으로 크기를 정해야 가로세로 비율이 유지되어 점 위치가 곡선과 맞는다. */}

@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProjectIcon } from "@/components/ProjectIcon";
+import { BrowserFrame } from "@/components/BrowserFrame";
 import { BuildRoute } from "@/components/BuildRoute";
 import { Phone } from "@/components/Phone";
 import { LoadEarly } from "@/components/LoadEarly";
-import { APPS, LAB, CONTACTS, EMAIL, SOCIALS, type Project } from "./projects";
+import { APPS, ALL_PROJECTS, SERVICES, LAB, CONTACTS, EMAIL, SOCIALS, type Project } from "./projects";
 import { buildPageMetadata } from "@/lib/pageMeta";
 import { person, website } from "@/lib/structuredData";
 
@@ -17,7 +18,7 @@ import { person, website } from "@/lib/structuredData";
 export const metadata: Metadata = buildPageMetadata({
   title: "lbh939 | 직접 쓰려고 만드는 1인 개발자",
   description:
-    "1인 개발자 lbh939의 앱 포트폴리오. 주식 AI 분석 앱 '퀀트뷰', 러닝 앱 '러닝뷰'와 봇들을 소개합니다.",
+    "1인 개발자 lbh939의 포트폴리오. 주식 AI 분석 앱 '퀀트뷰', 러닝 앱 '러닝뷰', 포켓몬 GO 이벤트 서비스 '포고뷰'와 봇들을 소개합니다.",
   path: "/",
   // 루트 layout 의 title 템플릿("%s | lbh939")이 두 번 붙지 않게 그대로 쓴다.
   absoluteTitle: true,
@@ -27,7 +28,8 @@ export const metadata: Metadata = buildPageMetadata({
 //   문단 = 줄 목록. "직접 만듭니다." 는 한 덩어리로 묶어 끝말이 갈라지지 않게 한다.
 //   앱 이름으로 시작하는 낱말 앞에는 그 앱 아이콘이 붙는다.
 const MANIFESTO = [
-  ["투자하면서 필요했던 건 퀀트뷰로,", "달리면서 필요했던 건 러닝뷰로 만들었습니다."],
+  ["투자하면서 필요했던 건 퀀트뷰로,", "달리면서 필요했던 건 러닝뷰로,"],
+  ["포켓몬 GO 하면서 필요했던 건 포고뷰로 만들었습니다."],
   ["쓸 만한 게 없으면, 직접 만듭니다."],
 ];
 
@@ -63,6 +65,7 @@ const MAIN_PHOTO = 4;
  */
 export default function Home() {
   const [quantview, runningview] = APPS;
+  const [pogoview] = SERVICES;
   return (
     <>
       <Header />
@@ -81,7 +84,7 @@ export default function Home() {
               만듭니다.
             </h1>
             <p className="mx-auto mt-5 max-w-[600px] text-[17px] leading-[1.5] text-[var(--secondary)] sm:text-[21px]">
-              1인 개발자 lbh939입니다. 제가 실제로 쓰는 도구를 만들고, 모두의 일상에 편리함을 더합니다.
+              1인 개발자 lbh939입니다. 제가 실제로 쓰려고 만든 앱과 서비스를 혼자 기획하고 만들어, 매일 운영합니다.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
               <Link href="#apps" className={PILL_PRIMARY}>
@@ -94,10 +97,10 @@ export default function Home() {
             </div>
             <div className="mt-12 flex items-start justify-center gap-4 sm:mt-14 sm:gap-8">
               <Phone
-                src="/shots/quantview-market.jpg"
-                alt="퀀트뷰 시장 화면: S&P500 섹터 히트맵과 주요 지수"
-                width={711}
-                height={1500}
+                src="/shots/quantview-market-v2.jpg"
+                alt="퀀트뷰 시장 화면: S&P 500 섹터 히트맵과 주요 지수"
+                width={838}
+                height={1482}
                 sizes="(min-width: 640px) 250px, 42vw"
                 priority
                 className="mt-8 w-[42vw] max-w-[250px] sm:w-[250px]"
@@ -140,12 +143,23 @@ export default function Home() {
             </div>
           </section>
 
-          {/* ── 4 만든 앱 코스 (= 어두운 고정 무대, 봇 3개도 여기서 상세 페이지로 이어진다) ── */}
+          {/* ── 4 웹 서비스 (= 스토어 밖에서 매일 스스로 돌아가는 것. 어두운 무대 앞의 밝은 구역) ── */}
+          <section id="services" className="scroll-mt-13 bg-[var(--background)] px-4 pb-20 pt-2 sm:px-6 sm:pb-28">
+            <div className="mx-auto max-w-[1024px]">
+              <SectionTitle
+                title="웹에서도 만듭니다."
+                sub="스토어 밖에서, 매일 스스로 돌아가는 서비스도 운영합니다."
+              />
+              <ServiceTile service={pogoview} />
+            </div>
+          </section>
+
+          {/* ── 5 만든 앱 코스 (= 어두운 고정 무대, 봇 3개도 여기서 상세 페이지로 이어진다) ── */}
           <section id="route" className="scroll-mt-13 bg-[var(--inverse-bg)] text-[var(--inverse-fg)]">
             <BuildRoute />
           </section>
 
-          {/* ── 5 지금 만들고 있는 것 (= 만든 앱 코스의 실선이 점선으로 이어지는 "아직 가는 중인 길") ── */}
+          {/* ── 6 지금 만들고 있는 것 (= 만든 앱 코스의 실선이 점선으로 이어지는 "아직 가는 중인 길") ── */}
           <section id="lab" className="scroll-mt-13 bg-[var(--background)] px-4 py-20 sm:px-6 sm:py-28">
             <div className="mx-auto max-w-[1024px]">
               <SectionTitle title="지금 만들고 있어요" sub="완성되면 이곳에 가장 먼저 올리겠습니다." />
@@ -166,7 +180,7 @@ export default function Home() {
             </div>
           </section>
 
-          {/* ── 6 소개 (= 짧은 글 + 사진 벽) ── */}
+          {/* ── 7 소개 (= 짧은 글 + 사진 벽) ── */}
           <section id="about" className="scroll-mt-13 bg-[var(--section-bg)]">
             <div className="mx-auto max-w-[680px] px-4 pt-20 text-center sm:px-6 sm:pt-28">
               <h2 className="text-[40px] font-bold leading-[1.08] tracking-[-0.04em] sm:text-[56px]">
@@ -184,7 +198,7 @@ export default function Home() {
             <PhotoRun />
           </section>
 
-          {/* ── 7 연락 (= 목적별로 바로 보내기) ── */}
+          {/* ── 8 연락 (= 목적별로 바로 보내기) ── */}
           <section id="contact" className="scroll-mt-13 bg-[var(--background)] px-4 py-20 text-center sm:px-6 sm:py-28">
             <div className="mx-auto max-w-[1024px]">
               <SectionTitle title="편하게 연락 주세요." sub="협업, 협찬, 개발 제안 모두 환영합니다." />
@@ -243,7 +257,7 @@ function Manifesto() {
             line.pi !== pi ? null : (
               <span key={li} className="block">
                 {line.words.map((w, wi) => {
-                  const app = APPS.find((a) => w.startsWith(a.name));
+                  const app = ALL_PROJECTS.find((a) => w.startsWith(a.name));
                   return (
                     <span key={wi}>
                       <span className="word inline-block" style={range(starts[li] + wi)}>
@@ -302,6 +316,75 @@ function AppTile({ app, dark }: { app: Project; dark: boolean }) {
       {app.shot && (
         <Phone peek src={app.shot} alt={`${app.name} 실제 화면`} width={720} height={1500} sizes="270px" className="mt-10 w-[68%] max-w-[270px]" />
       )}
+    </article>
+  );
+}
+
+/**
+ * 웹 서비스 타일: 휴대폰은 글 → 화면 순서로 쌓이고, 넓은 화면은 글 왼쪽·브라우저 창 오른쪽.
+ * 앱 타일과 같은 28px 둥근 타일을 쓰되, 화면은 폰이 아니라 창 틀(BrowserFrame)에 담는다.
+ */
+function ServiceTile({ service }: { service: Project }) {
+  // 사실만 적는다 (pogoview PRODUCT.md 의 기능 설명에서 옮김).
+  const facts = [
+    "공식 공지 16개 언어판을 매일 모아 한국 시간으로 정리합니다.",
+    "어느 언어판에 올라왔는지로 지역을 가려내 지역 한정 이벤트까지 챙깁니다.",
+    "마감까지 남은 시간과 '그래서 뭘 하면 좋은지'를 함께 보여 줍니다.",
+  ];
+  return (
+    <article className="overflow-hidden rounded-[28px] bg-[var(--card-bg)] ring-1 ring-[var(--card-border)]/55">
+      <div className="grid gap-9 px-6 pt-8 sm:gap-10 sm:px-10 sm:pt-11 lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-12 lg:px-10 lg:py-12">
+        <div>
+          <div className="flex items-center gap-4">
+            <ProjectIcon name={service.name} icon={service.icon} size={60} />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <h3 className="text-[26px] font-bold leading-tight tracking-[-0.03em] sm:text-[32px]">{service.name}</h3>
+                <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--accent)]">
+                  {service.status}
+                </span>
+              </div>
+              <p className="mt-1 text-[13px] text-[var(--secondary)]">pogo.lbh939.com · 무료 · 설치 없음</p>
+            </div>
+          </div>
+
+          <p className="mt-6 text-[16px] leading-[1.65] text-[var(--secondary)] sm:text-[17px]">
+            포켓몬 GO를 하면서 여러 사이트를 오가며 일정을 찾는 게 불편해서 만들었습니다. 지금은 제가 아침에 가장 먼저 여는 페이지입니다.
+          </p>
+
+          <ul className="mt-6 space-y-2.5">
+            {facts.map((fact) => (
+              <li key={fact} className="flex gap-3 text-[15px] leading-[1.55] sm:text-[16px]">
+                <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                {fact}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 pb-9 sm:pb-10 lg:pb-0">
+            <a href={service.live} target="_blank" rel="noopener noreferrer" className={PILL_PRIMARY}>
+              {service.name} 열기
+              <ArrowUpRight size={18} className="ml-1.5" />
+            </a>
+            <Link
+              href={service.href}
+              className="inline-flex min-h-11 items-center text-[17px] text-[var(--accent)] underline-offset-4 hover:underline"
+            >
+              자세히 보기<span className="sr-only"> {service.name}</span>
+              <ChevronRight size={18} />
+            </Link>
+          </div>
+        </div>
+
+        <BrowserFrame
+          src={service.shot!}
+          alt="포고뷰 달력 화면: 2026년 12월 이벤트 달력과 오른쪽 오늘의 이벤트 목록"
+          domain="pogo.lbh939.com"
+          width={1800}
+          height={931}
+          sizes="(min-width: 1024px) 500px, 100vw"
+        />
+      </div>
     </article>
   );
 }
