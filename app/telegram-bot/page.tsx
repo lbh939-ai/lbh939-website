@@ -15,13 +15,15 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/pageMeta";
 import { TelegramBotIcon } from "@/components/TelegramBotIcon";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "텔레그램 봇 | 퀀트뷰의 분석을 텔레그램에서",
   description:
     "퀀트뷰 앱과 같은 데이터 · 같은 분석 엔진을 사용하는 텔레그램 봇. 종합 분석 · 오늘의 신호 · 물타기 분석 · 매크로 요약을 텔레그램에서 받아볼 수 있는 초대 기반 비공개 봇.",
-};
+  path: "/telegram-bot",
+});
 
 // 핵심 기능 (= 작업 지시서 8번 검증된 사실 안 실제 구현 명령어 기반).
 //   /ana = 종합 분석 / /sig = 오늘의 신호 / /avg = 물타기 / /prob = 통계 승률 /

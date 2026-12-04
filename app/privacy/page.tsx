@@ -4,6 +4,7 @@ import { LegalLayout } from "@/components/LegalLayout";
 export const metadata: Metadata = {
   title: "개인정보처리방침",
   description: "퀀트뷰 개인정보처리방침",
+  alternates: { canonical: "https://lbh939.com/privacy" },
 };
 
 // 원본 = quant_app 저장소 docs/legal/privacy_policy.md (내용을 같이 고친다).
