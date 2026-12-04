@@ -85,3 +85,40 @@ export function softwareApplication({
     screenshot: `${SITE_URL}${screenshot}`,
   };
 }
+
+/**
+ * 스토어 밖에서 바로 쓰는 웹 서비스 소개 (포고뷰).
+ * 앱이 아니라 브라우저에서 열리므로 WebApplication 으로 적고, 설치가 없다는 점을 함께 적는다.
+ */
+export function webApplication({
+  name,
+  description,
+  url,
+  category = "EntertainmentApplication",
+  icon,
+  screenshot,
+}: {
+  name: string;
+  description: string;
+  /** 서비스 주소. 예: "https://pogo.lbh939.com" */
+  url: string;
+  category?: string;
+  icon: string;
+  screenshot: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    description,
+    applicationCategory: category,
+    operatingSystem: "Web",
+    browserRequirements: "설치 없이 웹 브라우저에서 실행됩니다.",
+    inLanguage: "ko-KR",
+    url,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+    author: { "@type": "Person", name: PERSON_NAME },
+    image: `${SITE_URL}${icon}`,
+    screenshot: `${SITE_URL}${screenshot}`,
+  };
+}

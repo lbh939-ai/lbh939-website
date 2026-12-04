@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { Wordmark } from "@/components/Wordmark";
 import { ProjectIcon } from "@/components/ProjectIcon";
-import { APPS, BOTS, LAB, SOCIALS, CONTACTS, LOGO } from "../projects";
+import { APPS, SERVICES, BOTS, LAB, SOCIALS, CONTACTS, LOGO } from "../projects";
 
 export const metadata: Metadata = {
   title: { absolute: "bbing_he | 앱 만들고 달리는 1인 개발자" },
@@ -28,6 +28,7 @@ export const metadata: Metadata = {
  */
 export default function LinksPage() {
   const [quantview, runningview] = APPS;
+  const [pogoview] = SERVICES;
   return (
     <main className="flex-1 bg-[var(--section-bg)] px-4 pt-12 pb-10">
       <div className="mx-auto max-w-[440px]">
@@ -76,6 +77,16 @@ export default function LinksPage() {
             받기
           </span>
         </a>
+
+        <Group title="웹에서 쓰는 서비스">
+          <Row href={pogoview.live!}>
+            <ProjectIcon name={pogoview.name} icon={pogoview.icon} size={40} />
+            <div className="min-w-0 flex-1">
+              <p className="text-[16px] font-semibold">{pogoview.name}</p>
+              <p className="text-[13px] leading-snug text-[var(--secondary)]">{pogoview.desc}</p>
+            </div>
+          </Row>
+        </Group>
 
         <Group title="운영 중인 봇">
           {BOTS.map((bot) => (
