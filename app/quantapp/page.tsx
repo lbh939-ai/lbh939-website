@@ -380,6 +380,16 @@ export default function QuantappPage() {
             <div className="flex justify-center">
               <DownloadButtons size="lg" />
             </div>
+            <p className="mt-5 text-sm">
+              <a
+                href="https://dreamboat.kr/discover/quantview-stock-heatmap-fear-greed-index"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] underline-offset-4 hover:underline"
+              >
+                드림보트에 실린 퀀트뷰 소개 글 보기
+              </a>
+            </p>
             <p className="mx-auto mt-8 max-w-xl text-xs leading-relaxed text-[var(--secondary)]">
               퀀트뷰의 모든 정보와 AI 분석은 투자 참고용이며 투자 권유나 매매 신호가 아닙니다. 투자 판단과 책임은 본인에게
               있습니다.
