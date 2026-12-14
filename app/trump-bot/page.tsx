@@ -53,9 +53,6 @@ const FEATURES = [
   },
 ];
 
-// 기술 스택 (= 작업 지시서 검증된 사실 안 핵심 기술만 / 추측 라이브러리 추가 금지).
-const TECH_STACK = ["Python", "Truth Social API", "Gemini", "텔레그램"];
-
 export default function TrumpBotPage() {
   return (
     <>
@@ -155,29 +152,8 @@ export default function TrumpBotPage() {
           </div>
         </section>
 
-        {/* ── 사용 기술 ── */}
-        <section className="px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
-          <div className="max-w-[1200px] mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-2">사용 기술</h2>
-            <p className="text-sm sm:text-base text-[var(--secondary)] mb-8">
-              이 봇을 만든 핵심 기술입니다.
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {TECH_STACK.map((label) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[var(--section-bg)] border border-[var(--card-border)] text-[var(--secondary)]"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── 이용 안내 + 문의 CTA (= 카카오톡 메인 / 이메일 보조) ── */}
-        <section className="px-4 sm:px-6 lg:px-12 py-12 sm:py-20 bg-[var(--section-bg)]">
+        <section className="px-4 sm:px-6 lg:px-12 py-12 sm:py-20">
           <div className="max-w-[1200px] mx-auto">
             <h2 className="text-2xl sm:text-3xl font-bold mb-2">이용 안내</h2>
             <p className="text-sm sm:text-base text-[var(--secondary)] mb-10 max-w-2xl">

@@ -87,17 +87,15 @@ const HOW = [
   },
   {
     icon: Code2,
-    title: "미리 그려 둡니다",
-    desc: "빌드할 때 이벤트·포켓몬·시리즈 페이지를 모두 HTML로 만들어 두고, 데이터는 저장소의 JSON에서 읽습니다. 서버를 켜 두지 않아도 빠르게 열립니다.",
+    title: "바로 열립니다",
+    desc: "이벤트·포켓몬·시리즈 페이지를 미리 만들어 두어서, 눌러도 기다리지 않고 바로 열립니다.",
   },
   {
     icon: Share2,
-    title: "필요한 곳에만 서버를 씁니다",
-    desc: "로그인과 관심·완료 저장만 Supabase 무료 플랜을 씁니다. 나머지는 정적 파일이라 비용이 거의 들지 않고, 그래서 무료로 열어 둘 수 있습니다.",
+    title: "누구나 무료로 봅니다",
+    desc: "로그인은 관심·완료 표시를 저장할 때만 필요해요. 나머지는 로그인 없이 누구나 무료로 볼 수 있어요.",
   },
 ];
-
-const TECH_STACK = ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vercel"];
 
 export default function PogoviewPage() {
   return (
@@ -282,29 +280,8 @@ export default function PogoviewPage() {
           </div>
         </section>
 
-        {/* ── 사용 기술 ── */}
-        <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-12">
-          <div className="mx-auto max-w-[1200px]">
-            <h2 className="mb-2 text-2xl font-bold sm:text-3xl">사용 기술</h2>
-            <p className="mb-8 text-sm text-[var(--secondary)] sm:text-base">
-              이 사이트를 만든 핵심 기술입니다. 수집기와 화면 모두 직접 만들었습니다.
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {TECH_STACK.map((label) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center rounded-full border border-[var(--card-border)] bg-[var(--section-bg)] px-3 py-1.5 text-xs font-medium text-[var(--secondary)] sm:text-sm"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── 열기 ── */}
-        <section className="bg-[var(--section-bg)] px-4 py-12 sm:px-6 sm:py-20 lg:px-12">
+        <section className="px-4 py-12 sm:px-6 sm:py-20 lg:px-12">
           <div className="mx-auto max-w-[1200px] text-center">
             <h2 className="mb-4 text-2xl font-bold sm:text-3xl">지금 열어 보세요</h2>
             <p className="mx-auto mb-8 max-w-xl text-sm text-[var(--secondary)] sm:text-base">
