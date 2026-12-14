@@ -47,7 +47,7 @@ const FEATURES: Feature[] = [
   {
     icon: MapPinned,
     title: "실시간 대회 응원",
-    desc: "배번만 등록하면 가족·친구가 링크 하나로 내 위치와 구간 기록을 실시간으로 봅니다. 주자마다 사진·이름·지금 페이스가 담긴 카드가 뜨고, 여러 명이 몰려 달리면 함께 달리는 무리로 묶어 보여 줍니다.",
+    desc: "배번만 등록하면 가족·친구가 링크 하나로 계측 기록으로 계산한 추정 위치와 구간 기록을 실시간으로 봅니다. 주자마다 사진·이름·지금 페이스가 담긴 카드가 뜨고, 여러 명이 몰려 달리면 함께 달리는 무리로 묶어 보여 줍니다.",
     wide: true,
   },
   {
@@ -313,6 +313,16 @@ export default function RunningViewPage() {
             <div className="flex justify-center">
               <DownloadButtons size="lg" />
             </div>
+            <p className="mt-5 text-sm">
+              <a
+                href="https://dreamboat.kr/discover/runningview-marathon-schedule-live-cheer"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] underline-offset-4 hover:underline"
+              >
+                드림보트에 실린 러닝뷰 소개 글 보기
+              </a>
+            </p>
           </div>
         </section>
       </main>
