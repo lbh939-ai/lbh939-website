@@ -100,12 +100,12 @@ const FEATURES: Feature[] = [
   },
 ];
 
-// 분석이 만들어지는 순서 (= 실제 구조: 지표 계산은 서버, 해석은 AI).
+// 분석이 만들어지는 순서 (숫자는 직접 계산, 해석은 AI).
 const STEPS = [
   {
     icon: Calculator,
     title: "숫자는 직접 계산합니다",
-    desc: "목표가·손절가·손익비·상승 확률은 지표와 시계열에서 서버가 계산합니다. AI에게 숫자를 맡기지 않습니다.",
+    desc: "목표가·손절가·손익비·상승 확률은 지표로 직접 계산합니다. AI에게 숫자를 맡기지 않습니다.",
   },
   {
     icon: MessagesSquare,
@@ -348,28 +348,8 @@ export default function QuantappPage() {
           </div>
         </section>
 
-        {/* ── 사용 기술 ── */}
-        <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-12">
-          <div className="mx-auto max-w-[1200px]">
-            <h2 className="mb-2 text-2xl font-bold sm:text-3xl">사용 기술</h2>
-            <p className="mb-8 text-sm text-[var(--secondary)] sm:text-base">
-              앱과 서버, 분석 파이프라인을 모두 직접 만듭니다.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {["Flutter", "Dart", "Python FastAPI", "Claude"].map((label) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center rounded-full border border-[var(--card-border)] bg-[var(--section-bg)] px-3 py-1.5 text-xs font-medium text-[var(--secondary)] sm:text-sm"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── 다운로드 CTA ── */}
-        <section className="bg-[var(--section-bg)] px-4 py-12 sm:px-6 sm:py-20 lg:px-12">
+        <section className="px-4 py-12 sm:px-6 sm:py-20 lg:px-12">
           <div className="mx-auto max-w-[1200px] text-center">
             <h2 className="mb-4 text-2xl font-bold sm:text-3xl">지금 다운로드</h2>
             <p className="mx-auto mb-8 max-w-xl text-sm text-[var(--secondary)] sm:text-base">

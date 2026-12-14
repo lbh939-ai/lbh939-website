@@ -47,7 +47,7 @@ const FEATURES: Feature[] = [
   {
     icon: MapPinned,
     title: "실시간 대회 응원",
-    desc: "배번만 등록하면 가족·친구가 링크 하나로 계측 기록으로 계산한 추정 위치와 구간 기록을 실시간으로 봅니다. 주자마다 사진·이름·지금 페이스가 담긴 카드가 뜨고, 여러 명이 몰려 달리면 함께 달리는 무리로 묶어 보여 줍니다.",
+    desc: "배번만 등록하면 가족·친구가 링크 하나로 내 예상 위치(GPS 위치는 아니에요)와 구간 기록을 실시간으로 봅니다. 주자마다 사진·이름·지금 페이스가 담긴 카드가 뜨고, 여러 명이 몰려 달리면 함께 달리는 무리로 묶어 보여 줍니다.",
     wide: true,
   },
   {
@@ -105,9 +105,6 @@ const RACE_DAY = [
     desc: "'곧 도착' 알림이 와서, 결승선에서 미리 기다릴 수 있습니다. 끝난 대회도 주자 기록에서 다시 볼 수 있습니다.",
   },
 ];
-
-// 사용 기술 (= 실제 사용 중인 것).
-const TECH_STACK = ["Flutter", "Dart", "Python FastAPI", "SQLite", "Claude"];
 
 // 스토어 링크 (= 실제 출시 / 깃허브 코드에서 확인한 패키지·ID 기반).
 //   Play 패키지: com.lbh939.runningview (android/app/build.gradle.kts applicationId)
@@ -284,27 +281,8 @@ export default function RunningViewPage() {
           </div>
         </section>
 
-        {/* ── 사용 기술 ── */}
-        <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-12">
-          <div className="mx-auto max-w-[1200px]">
-            <h2 className="mb-2 text-2xl font-bold sm:text-3xl">사용 기술</h2>
-            <p className="mb-8 text-sm text-[var(--secondary)] sm:text-base">이 앱을 만든 핵심 기술입니다.</p>
-
-            <div className="flex flex-wrap gap-2">
-              {TECH_STACK.map((label) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center rounded-full border border-[var(--card-border)] bg-[var(--section-bg)] px-3 py-1.5 text-xs font-medium text-[var(--secondary)] sm:text-sm"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── 다운로드 CTA ── */}
-        <section className="bg-[var(--section-bg)] px-4 py-12 sm:px-6 sm:py-20 lg:px-12">
+        <section className="px-4 py-12 sm:px-6 sm:py-20 lg:px-12">
           <div className="mx-auto max-w-[1200px] text-center">
             <h2 className="mb-4 text-2xl font-bold sm:text-3xl">지금 다운로드</h2>
             <p className="mx-auto mb-8 max-w-xl text-sm text-[var(--secondary)] sm:text-base">

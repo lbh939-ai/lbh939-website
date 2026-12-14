@@ -58,19 +58,12 @@ const FEATURES = [
   {
     icon: Globe,
     title: "매크로 요약",
-    desc: "주요 거시 지표 (FRED 기반)를 정리해드립니다.",
+    desc: "주요 거시 지표를 정리해드립니다.",
   },
 ];
 
 // 기술 스택 (= 작업 지시서 5번 신규 / 2차 정정 / 검증된 사실 안 기술만 사용).
 //   추측 라이브러리 추가 금지.
-const TECH_STACK = [
-  "Python",
-  "python-telegram-bot",
-  "FastAPI 백엔드 공유 (퀀트뷰)",
-  "SQLite",
-];
-
 export default function TelegramBotPage() {
   return (
     <>
@@ -151,7 +144,7 @@ export default function TelegramBotPage() {
             <div className="max-w-3xl space-y-4">
               <p className="text-base sm:text-lg text-[var(--secondary)] leading-relaxed">
                 퀀트뷰 앱을 굳이 켜지 않아도 텔레그램에서 바로 같은 분석을 받아보고 싶어서 만들었습니다.
-                같은 데이터베이스 · 같은 분석 모듈을 공유하기 때문에 앱과 봇의 결과가 항상 일치합니다.
+                앱과 같은 분석을 그대로 받기 때문에, 앱과 봇의 결과가 늘 같습니다.
               </p>
               <p className="text-base sm:text-lg text-[var(--secondary)] leading-relaxed">
                 사용 방법은 간단합니다. 텔레그램에서 봇에게 한 줄 명령을 보내시면 분석 결과를 채팅으로 답해드립니다.
@@ -191,29 +184,8 @@ export default function TelegramBotPage() {
           </div>
         </section>
 
-        {/* ── 사용 기술 (= 작업 지시서 5번 신규 / 2차 정정) ── */}
-        <section className="px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
-          <div className="max-w-[1200px] mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-2">사용 기술</h2>
-            <p className="text-sm sm:text-base text-[var(--secondary)] mb-8">
-              이 봇을 만든 핵심 기술입니다.
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              {TECH_STACK.map((label) => (
-                <span
-                  key={label}
-                  className="inline-flex items-center px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[var(--section-bg)] border border-[var(--card-border)] text-[var(--secondary)]"
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── 이용 안내 + 문의 CTA (= 카카오톡 메인 / 이메일 보조) ── */}
-        <section className="px-4 sm:px-6 lg:px-12 py-12 sm:py-20 bg-[var(--section-bg)]">
+        <section className="px-4 sm:px-6 lg:px-12 py-12 sm:py-20">
           <div className="max-w-[1200px] mx-auto">
             <h2 className="text-2xl sm:text-3xl font-bold mb-2">이용 안내</h2>
             <p className="text-sm sm:text-base text-[var(--secondary)] mb-10 max-w-2xl">
