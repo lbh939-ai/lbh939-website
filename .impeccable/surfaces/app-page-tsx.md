@@ -8,16 +8,15 @@ related_targets: ["app/links/page.tsx"]
 # 홈 (lbh939.com)
 
 - 방문자 모드: Persuade (포트폴리오이지만 앱 받기와 연락이 목적)
-- 대상: 인스타에서 온 휴대폰 방문자, 앱을 찾는 투자자·러너, 협찬·개발 제안자
+- 대상: 인스타(@bbing_he, @bbing_lab)에서 온 휴대폰 방문자, 앱을 찾는 투자자·러너, 협찬·개발 제안자
 - 목표 네 가지 모두: 나를 알리기, 앱 다운로드, 협업·협찬 문의, 개발 일 제안
-- 제약: 러닝 기록은 주인공이 아님(짧은 언급만), 숫자 지어내기 금지, 존댓말
-- Design read (Taste Skill): Reading this as a solo-developer portfolio for Instagram visitors, app users and collaborators, with an Apple-like premium-consumer language, leaning toward native CSS scroll-driven animation + Tailwind v4 + real app screenshots.
-- Dials: DESIGN_VARIANCE 6 (애플 방향 고정이라 가운데 정렬 첫 화면 유지, 아래 구역에서 왼쪽 정렬·좌우 분할로 변화) / MOTION_INTENSITY 8 (사용자 요청 "최대로") / VISUAL_DENSITY 3
+- 제약: 러닝 기록은 주인공이 아님(짧은 언급만), 숫자 지어내기 금지, 존댓말, 실명 크게 안 씀(브랜드 = GANGHA STUDIO 로고, 2026-12-16)
+- 2026-12-16 병하 "요즘 유행하는 스타일로 좀 이쁘게 아주 잘 꾸며주고 뭐 좋은거 다해봐" → 새 세계로 다시 디자인. 애플식 스크롤 효과(브랜드 고정)는 유지, 묻지 않고 진행(사용자가 맡김).
 
 ## Direction contract
-THESIS: 직접 쓰려고 만든 도구가 주인공인 애플식 제품 페이지. 거부하는 기본값: 글만 있는 가운데 제목, 보라·파랑 그라데이션 빛, 같은 모양 카드 3개, 제목 위 작은 라벨.
-OWN-WORLD: 흰 바탕(#fcfcfd) + 코발트가 살짝 섞인 회색 시트 #f3f4f7, 러닝뷰 아이콘에서 뽑은 코발트 #1858D8 하나, 코발트가 섞인 거의 검정 #0b0d12, 원티드 산스(한글) + Archivo(로고), 실제 앱 화면을 담은 흑연색(#1c1f27) 둥근 폰(상태 표시줄 자리·다이내믹 아일랜드), 인스타에 올린 실제 러닝 사진(3열 격자), 버튼은 알약 모양·타일 28px·폰 36px.
-STORY: 무엇을 만드는지(실제 앱 화면) → 왜 만드는지(선언문, 만든 앱 코스) → 누가 만드는지(달리는 1인 개발자) → 앱 받기 또는 협업·개발 제안.
-FIRST VIEWPORT: 가운데 제목 "직접 쓰려고 만듭니다."(2줄), 한 줄 소개, 코발트 [앱 둘러보기]와 "연락하기" 링크, 그 아래 퀀트뷰·러닝뷰 실제 화면 폰 두 대가 화면 아래로 잘려 서 있음. 스크롤하면 제목이 멈춘 채 작아지고 둥근 회색 시트가 덮는다.
-FORM: 사용자가 고정한 애플식 제품 페이지(브리프 고정이라 concept-seed 미실행). 서명 동작: 만든 앱 코스, 검은 무대에 고정된 채 코발트 선이 그려지며 5개 제품이 차례로 켜지고 "만든 것" 숫자가 0에서 5로.
+THESIS: 만든 앱들이 밤 트랙 출발선에 레인별로 선 페이지. 스크롤 = 트랙을 달리는 것. 거부하는 기본값: 가운데 제목 + 폰 두 대, 같은 모양 앱 카드, 네온 테두리 빛.
+OWN-WORLD: 밤 남색 바탕 #03060E(GANGHA 로고 바탕), 트랙 파랑 #185CFD(로고 파랑)를 넓은 면으로 칠한 레인, 흰 레인 선(굵기 3px)과 레인 숫자(Archivo 넓은 폭 800)를 트랙에 칠한 페인트처럼, 한글은 원티드 산스, 실제 앱 화면 폰, 버튼은 흰 알약 위 짙은 파랑 글씨. 색은 두 잉크(트랙 파랑·선 흰색)만, 빛은 투광등처럼 위에서 흐리게.
+STORY: 출발선에 선 앱 6개를 본다 → 왜 만드는지(선언문) → 레인 1·2·3 실제 앱 → 레인 보드에서 6개가 차례로 불 켜짐 → 다음 레인(만드는 중) → 달리는 사람(사진) → 결승선에서 연락.
+FIRST VIEWPORT: 위쪽 밤하늘에 왼쪽 정렬 큰 제목 "직접 쓰려고 / 만듭니다."(휴대폰 54px), 한 줄 소개, 흰 [앱 둘러보기] + "연락하기". 아래 40%는 원근으로 멀어지는 파랑 트랙, 레인 6개, 출발선 앞 레인마다 앱 아이콘과 칠한 레인 숫자. 스크롤하면 트랙 표시가 다가와 달리는 느낌.
+FORM: 직접 뽑은 7개 중 7번 '밤 트랙 투광등 아래 레인'(seed key cc4aa5b9). 가져온 것: 큰 글자 배짱(Bebop), 상태는 선이 말함(Riley), 한 레인 한 제품 한 행동(Glazier), 스크롤과 묶인 위치 표시(Deep dive), 하나의 레인 격자(Oscilloscope), 두 잉크만(Riso).
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
