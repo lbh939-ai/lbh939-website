@@ -8,7 +8,7 @@ export function ProjectIcon({ name, icon, size, priority }: { name: string; icon
     return (
       <div
         style={{ width: size, height: size }}
-        className={`${box} bg-[var(--accent-fill)] text-white inline-flex items-center justify-center`}
+        className={`${box} bg-[var(--accent-fill)] text-white ring-1 ring-white/30 ring-inset inline-flex items-center justify-center`}
       >
         <TelegramBotIcon size={size * 0.5} />
       </div>

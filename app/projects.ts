@@ -87,17 +87,32 @@ export const BOTS: Project[] = [
 /** 화면에 나오는 모든 프로젝트 (선언문의 앱 아이콘 찾기 등). */
 export const ALL_PROJECTS: Project[] = [...APPS, ...SERVICES, ...BOTS];
 
-// 만든 앱 코스 (홈의 고정 무대): 불편했던 것 → 그래서 만든 것.
-// "왜" 문장은 각 상세 페이지의 "만든 이유"에서 줄인 것이다. 순서는 투자 도구 → 러닝 도구 (날짜 순서가 아님).
-// 코스는 5개 고정 — 점 좌표(components/BuildRoute.tsx)와 숫자 애니메이션(steps(5))이 이 길이에 맞춰져 있다.
+// 레인 보드 (홈의 고정 무대): 만든 것 6개가 레인 1~6 에 서고, 스크롤하면 차례로 불이 켜진다.
+// "왜" 문장은 각 상세 페이지의 "만든 이유"에서 줄인 것이다. 순서 = 앱 → 웹 서비스 → 봇.
+// 6개 고정 — 숫자 애니메이션(app/globals.css steps(6))과 첫 화면 트랙 레인 수가 이 길이에 맞춰져 있다.
 const [quantview, runningview] = APPS;
+const [pogoview] = SERVICES;
 const [telegram, kakao, trump] = BOTS;
-export const ROUTE: (Project & { why: string })[] = [
+export const LANES: (Project & { why: string })[] = [
   { ...quantview, why: "투자하며 보던 분석과 지표를 한 앱에" },
-  { ...telegram, why: "앱을 켜지 않아도 텔레그램에서 같은 분석을" },
-  { ...kakao, why: "단톡방에서 자주 묻는 시세를 봇이 대신 답하게" },
-  { ...trump, why: "트럼프의 새 글을 바로 한국어로 받아 보려고" },
   { ...runningview, why: "대회 일정과 기록을 한 앱에서 보려고" },
+  { ...pogoview, why: "흩어진 이벤트 일정을 한 곳에서" },
+  { ...telegram, why: "앱 없이 텔레그램에서 같은 분석을" },
+  { ...kakao, why: "단톡방 시세 질문에 봇이 대신 답하게" },
+  { ...trump, why: "트럼프 새 글을 바로 한국어로" },
+];
+
+// 그 밖에 혼자·크루·회사에서 쓰려고 만든 작은 도구들 (2026-12-16 병하 "만든 거 엄청 많은데 짤짤이들도 조금 언급").
+// 깃허브 저장소에서 확인한 것만, 하는 일만 짧게. 링크는 없다(비공개). 만든 방법은 쓰지 않는다.
+// 영화 예매(CGV) 봇은 일부러 뺀다 (~/.claude/instagram/voice.md "Off limits").
+export const TOOLS: { name: string; desc: string }[] = [
+  { name: "IPS 업무 도구", desc: "기술 교범 정리를 자동으로 돕는 회사 업무 도구" },
+  { name: "러닝 크루 운영 도구", desc: "크루 지원서와 기록증을 운영진이 폰으로 함께 검토" },
+  { name: "포켓몬 GO 대전 도우미", desc: "배틀 리그 화면을 읽고 대전을 도와주는 안드로이드 앱" },
+  { name: "포켓몬 GO 배틀 계산기", desc: "어떤 포켓몬을 키울지 대전 결과를 미리 계산" },
+  { name: "AI 가상 회사", desc: "AI 직원들이 목표를 나눠 맡아 일하는 실험" },
+  { name: "유튜브 라이브 요약", desc: "챙겨 보는 라이브를 놓쳐도 요약으로 따라잡기" },
+  { name: "AI 비서 대시보드", desc: "AI 비서가 하루 일을 정리해 보고하는 1인 회사 본부" },
 ];
 
 // 지금 만들고 있는 것 (= 아직 공개 링크가 없어 글로만 보여준다).

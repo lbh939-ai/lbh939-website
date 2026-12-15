@@ -23,7 +23,7 @@ export function Footer() {
             </Link>
           </div>
           <p className="text-xs text-[var(--secondary)]">
-            © {year} lbh939. All rights reserved.
+            © {year} 강하스튜디오. All rights reserved.
           </p>
         </div>
       </div>

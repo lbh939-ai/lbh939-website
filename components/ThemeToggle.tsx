@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 
@@ -22,6 +23,9 @@ function useMounted(): boolean {
 export function ThemeToggle() {
   const mounted = useMounted();
   const { theme, resolvedTheme, setTheme } = useTheme();
+  // 홈은 늘 밤 트랙(어두운 세계)이라 바꿀 것이 없다.
+  const pathname = usePathname();
+  if (pathname === "/") return null;
 
   if (!mounted) {
     // 자리만 차지 (= layout shift 회피)

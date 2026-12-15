@@ -7,18 +7,20 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProjectIcon } from "@/components/ProjectIcon";
 import { BrowserFrame } from "@/components/BrowserFrame";
-import { BuildRoute } from "@/components/BuildRoute";
+import { LaneBoard } from "@/components/LaneBoard";
 import { Phone } from "@/components/Phone";
 import { LoadEarly } from "@/components/LoadEarly";
-import { APPS, ALL_PROJECTS, SERVICES, LAB, CONTACTS, EMAIL, SOCIALS, type Project } from "./projects";
+import { TelegramBotIcon } from "@/components/TelegramBotIcon";
+import { APPS, ALL_PROJECTS, SERVICES, LAB, LANES, CONTACTS, EMAIL, SOCIALS, type Project } from "./projects";
+import { display } from "@/lib/fonts";
 import { buildPageMetadata } from "@/lib/pageMeta";
 import { person, website } from "@/lib/structuredData";
 
 // 홈 메타데이터: canonical · 페이지 고유 og:title/description/url. og:image 는 app/opengraph-image.tsx.
 export const metadata: Metadata = buildPageMetadata({
-  title: "lbh939 | 직접 쓰려고 만드는 1인 개발자",
+  title: "강하스튜디오 | 직접 쓰려고 만드는 1인 개발 스튜디오",
   description:
-    "1인 개발자 lbh939의 포트폴리오. 주식 AI 분석 앱 '퀀트뷰', 러닝 앱 '러닝뷰', 포켓몬 GO 이벤트 서비스 '포고뷰'와 봇들을 소개합니다.",
+    "1인 개발 스튜디오 강하스튜디오의 포트폴리오. 주식 AI 분석 앱 '퀀트뷰', 러닝 앱 '러닝뷰', 포켓몬 GO 이벤트 서비스 '포고뷰'와 봇들을 소개합니다.",
   path: "/",
   // 루트 layout 의 title 템플릿("%s | lbh939")이 두 번 붙지 않게 그대로 쓴다.
   absoluteTitle: true,
@@ -58,70 +60,51 @@ const PHOTOS: { src: string; alt: string }[] = [
 const MAIN_PHOTO = 4;
 
 /**
- * 메인 페이지 = 1인 개발자 lbh939 의 앱 포트폴리오 (= 애플 제품 페이지식 스크롤 이야기).
+ * 메인 페이지 = 1인 개발자 lbh939 의 앱 포트폴리오. 세계 = '밤 트랙'(2026-12-16, GANGHA STUDIO 색).
  * 방향 계약서: .impeccable/surfaces/app-page-tsx.md / 기준: PRODUCT.md, DESIGN.md
- * 순서: 첫 화면(실제 앱 화면) → 선언문 → 출시한 앱 → 만든 앱 코스(어두운 무대) → 만드는 중 → 소개(사진) → 연락.
+ * 순서: 출발선(앱 6개가 레인에 섬) → 선언문 → 레인 1·2 앱 → 레인 3 웹 서비스 → 레인 보드(6개 불 켜짐) → 다음 레인(만드는 중) → 소개(사진) → 결승선(연락).
  * 첫 화면은 멈춰 있고 그 뒤 구역들이 위를 덮으므로, 뒤 구역은 모두 배경색이 있어야 한다.
  */
 export default function Home() {
   const [quantview, runningview] = APPS;
   const [pogoview] = SERVICES;
   return (
-    <>
+    <div className={`dark night ${display.variable} flex min-h-full flex-1 flex-col`}>
       <Header />
       <main className="flex-1">
-        {/* 구조화 데이터: 사람(임병하=lbh939=bbing_he) + 사이트. 화면에는 보이지 않는다. */}
+        {/* 구조화 데이터: 사람(lbh939=bbing_he) + 사이트. 화면에는 보이지 않는다. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([person(), website()]) }}
         />
-        {/* ── 1 첫 화면: 제목 + 실제 앱 화면 두 대 ── */}
-        <section className="hero-stage flex min-h-[calc(100svh-3.25rem)] flex-col items-center overflow-hidden px-5 pt-14 text-center sm:px-6 sm:pt-20">
-          <div className="hero-away hero-in w-full max-w-[980px]">
-            <h1 className="text-[46px] font-bold leading-[1.06] tracking-[-0.04em] sm:text-[68px] lg:text-[80px]">
+        {/* ── 1 출발선: 왼쪽 큰 제목 + 아래 원근 트랙에 앱 6개 ── */}
+        <section className="hero-stage flex min-h-[calc(100svh-3.25rem)] flex-col overflow-hidden">
+          <div className="hero-away hero-in mx-auto w-full max-w-[1024px] px-5 pt-12 sm:px-6 sm:pt-20">
+            <h1 className="text-[54px] font-bold leading-[1.02] tracking-[-0.04em] sm:text-[80px] lg:text-[96px]">
               직접 쓰려고
               <br />
               만듭니다.
             </h1>
-            <p className="mx-auto mt-5 max-w-[600px] text-[17px] leading-[1.5] text-[var(--secondary)] sm:text-[21px]">
-              1인 개발자 lbh939입니다. 제가 실제로 쓰려고 만든 앱과 서비스를 혼자 기획하고 만들어, 매일 운영합니다.
+            <p className="mt-5 max-w-[34ch] text-[17px] leading-[1.55] text-[var(--secondary)] sm:text-[20px]">
+              강하스튜디오는 혼자 앱을 만드는 1인 개발 스튜디오입니다. 제가 실제로 쓰려고 만든 앱과 서비스를 직접 기획하고 만들어, 매일 운영합니다.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-              <Link href="#apps" className={PILL_PRIMARY}>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="#apps" className={PILL_WHITE}>
                 앱 둘러보기
               </Link>
-              <Link href="#contact" className="inline-flex min-h-11 items-center text-[17px] text-[var(--accent)] underline-offset-4 hover:underline">
+              <Link href="#contact" className="inline-flex min-h-11 items-center text-[17px] font-semibold text-[var(--accent)] underline-offset-4 hover:underline">
                 연락하기
-                <ChevronRight size={18} />
+                <ChevronRight size={18} aria-hidden />
               </Link>
             </div>
-            <div className="mt-12 flex items-start justify-center gap-4 sm:mt-14 sm:gap-8">
-              <Phone
-                src="/shots/quantview-market-v2.jpg"
-                alt="퀀트뷰 시장 화면: S&P 500 섹터 히트맵과 주요 지수"
-                width={838}
-                height={1482}
-                sizes="(min-width: 640px) 250px, 42vw"
-                priority
-                className="mt-8 w-[42vw] max-w-[250px] sm:w-[250px]"
-              />
-              <Phone
-                src="/shots/runningview-schedule-v2.jpg"
-                alt="러닝뷰 마라톤 일정 화면: 대회 검색과 대회 목록"
-                width={721}
-                height={1500}
-                sizes="(min-width: 640px) 250px, 42vw"
-                priority
-                className="w-[42vw] max-w-[250px] sm:w-[250px]"
-              />
-            </div>
           </div>
+          <StartTrack />
         </section>
 
         <div className="relative z-10">
-          {/* ── 2 선언문 (= 첫 화면 위로 둥근 회색 시트가 올라오며 덮는다) ── */}
+          {/* ── 2 선언문 (= 첫 화면 위로 흰 선 하나가 올라오며 밤이 덮는다) ── */}
           <section
-            className="manifesto scrolly rounded-t-[36px] bg-[var(--section-bg)] shadow-[0_-16px_48px_rgb(11_13_18/0.07)] sm:rounded-t-[48px]"
+            className="manifesto scrolly border-t-[3px] border-[var(--line)] bg-[var(--background)] shadow-[0_-24px_48px_rgb(3_6_14/0.6)]"
             style={{ "--scrolly-h": "200svh" } as CSSProperties}
           >
             <div className="stage relative flex items-center justify-center overflow-hidden px-6 py-24">
@@ -132,92 +115,86 @@ export default function Home() {
             </div>
           </section>
 
-          {/* ── 3 출시한 앱 (= 받기 버튼 + 실제 앱 화면) ── */}
-          <section id="apps" className="scroll-mt-13 bg-[var(--section-bg)] px-4 pb-20 pt-6 sm:px-6 sm:pb-28">
+          {/* ── 3 레인 1·2 출시한 앱 (= 받기 버튼 + 실제 앱 화면) ── */}
+          <section id="apps" className="scroll-mt-13 bg-[var(--background)] px-4 pb-6 pt-16 sm:px-6 sm:pt-24">
             <div className="mx-auto max-w-[1024px]">
               <SectionTitle title="출시한 앱" sub="App Store와 Google Play에서 받으실 수 있습니다." />
-              <div className="grid gap-5 md:grid-cols-2">
-                <AppTile app={quantview} dark={false} />
-                <AppTile app={runningview} dark />
+              <div className="track-surface on-track grid border-[3px] border-[var(--line)] text-white md:grid-cols-2">
+                <AppLane app={quantview} lane={1} />
+                <AppLane app={runningview} lane={2} />
               </div>
             </div>
           </section>
 
-          {/* ── 4 웹 서비스 (= 스토어 밖에서 매일 스스로 돌아가는 것. 어두운 무대 앞의 밝은 구역) ── */}
-          <section id="services" className="scroll-mt-13 bg-[var(--background)] px-4 pb-20 pt-2 sm:px-6 sm:pb-28">
+          {/* ── 4 레인 3 웹 서비스 (= 스토어 밖에서 매일 스스로 돌아가는 것) ── */}
+          <section id="services" className="scroll-mt-13 bg-[var(--background)] px-4 pb-20 pt-16 sm:px-6 sm:pb-28 sm:pt-24">
             <div className="mx-auto max-w-[1024px]">
-              <SectionTitle
-                title="웹에서도 만듭니다."
-                sub="스토어 밖에서, 매일 스스로 돌아가는 서비스도 운영합니다."
-              />
-              <ServiceTile service={pogoview} />
+              <SectionTitle title="웹에서도 만듭니다." sub="스토어 밖에서, 매일 스스로 돌아가는 서비스도 운영합니다." />
+              <ServiceLane service={pogoview} lane={3} />
             </div>
           </section>
 
-          {/* ── 5 만든 앱 코스 (= 어두운 고정 무대, 봇 3개도 여기서 상세 페이지로 이어진다) ── */}
-          <section id="route" className="scroll-mt-13 bg-[var(--inverse-bg)] text-[var(--inverse-fg)]">
-            <BuildRoute />
+          {/* ── 5 레인 보드 (= 고정 무대에서 만든 것 13개가 차례로 불 켜짐, 봇 3개도 여기서 상세로) + 작은 도구 목록 ── */}
+          <section id="route" className="scroll-mt-13 bg-[var(--background)]">
+            <LaneBoard />
           </section>
 
-          {/* ── 6 지금 만들고 있는 것 (= 만든 앱 코스의 실선이 점선으로 이어지는 "아직 가는 중인 길") ── */}
-          <section id="lab" className="scroll-mt-13 bg-[var(--background)] px-4 py-20 sm:px-6 sm:py-28">
+          {/* ── 6 다음 레인 (= 아직 칠하는 중인 점선 레인) ── */}
+          <section id="lab" className="scroll-mt-13 bg-[var(--section-bg)] px-4 py-20 sm:px-6 sm:py-28">
             <div className="mx-auto max-w-[1024px]">
               <SectionTitle title="지금 만들고 있어요" sub="완성되면 이곳에 가장 먼저 올리겠습니다." />
-              <ol className="relative mx-auto max-w-[680px] border-l-2 border-dashed border-[var(--accent)]/45 pl-8 sm:pl-12">
+              <ul className="grid gap-4 md:grid-cols-2 md:gap-5">
                 {LAB.map((item) => (
-                  <li key={item.name} className="reveal relative pb-12 last:pb-0">
-                    <span aria-hidden className="absolute -left-[calc(2rem+9px)] top-2 size-4 rounded-full border-2 border-[var(--accent)] bg-[var(--background)] sm:-left-[calc(3rem+9px)]" />
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <h3 className="text-[24px] font-bold tracking-[-0.03em] sm:text-[30px]">{item.name}</h3>
-                      <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[13px] font-semibold text-[var(--accent)]">
-                        {item.status}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-[16px] leading-[1.6] text-[var(--secondary)] sm:text-[18px]">{item.desc}</p>
+                  <li key={item.name} className="reveal relative border-x-[3px] border-dashed border-[var(--line)]/55 px-6 py-7 sm:px-8 sm:py-9">
+                    <h3 className="text-[24px] font-bold tracking-[-0.03em] sm:text-[28px]">{item.name}</h3>
+                    <p className="mt-2 text-[16px] leading-[1.65] text-[var(--secondary)] sm:text-[17px]">{item.desc}</p>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </div>
           </section>
 
           {/* ── 7 소개 (= 짧은 글 + 사진 벽) ── */}
-          <section id="about" className="scroll-mt-13 bg-[var(--section-bg)]">
-            <div className="mx-auto max-w-[680px] px-4 pt-20 text-center sm:px-6 sm:pt-28">
-              <h2 className="text-[40px] font-bold leading-[1.08] tracking-[-0.04em] sm:text-[56px]">
+          <section id="about" className="scroll-mt-13 bg-[var(--background)]">
+            <div className="mx-auto max-w-[1024px] px-4 pt-20 sm:px-6 sm:pt-28">
+              <h2 className="text-[44px] font-bold leading-[1.04] tracking-[-0.04em] sm:text-[64px]">
                 앱 만들고,
                 <br />
                 달립니다.
               </h2>
-              <p className="mt-6 text-[17px] leading-[1.65] text-[var(--secondary)] sm:text-[19px]">
-                기획부터 디자인, 개발, 배포까지 혼자 합니다. 잘{"\u00a0"}팔리는 앱보다 제가 매일 쓰고 싶은 앱을 먼저 만듭니다.
-              </p>
-              <p className="mt-4 text-[17px] leading-[1.65] text-[var(--secondary)] sm:text-[19px]">
-                저녁에는 러닝 크루 런치광이에서 운영진으로 함께 달립니다. 러닝뷰도 그렇게 달리다가 필요해진 것들을 모아 만든 앱입니다.
-              </p>
+              <div className="mt-6 max-w-[40ch] space-y-4 text-[17px] leading-[1.65] text-[var(--secondary)] sm:text-[19px]">
+                <p>기획부터 디자인, 개발, 배포까지 혼자 합니다. 잘{" "}팔리는 앱보다 제가 매일 쓰고 싶은 앱을 먼저 만듭니다.</p>
+                <p>저녁에는 러닝 크루 런치광이에서 운영진으로 함께 달립니다. 러닝뷰도 그렇게 달리다가 필요해진 것들을 모아 만든 앱입니다.</p>
+              </div>
             </div>
             <PhotoRun />
           </section>
 
-          {/* ── 8 연락 (= 목적별로 바로 보내기) ── */}
-          <section id="contact" className="scroll-mt-13 bg-[var(--background)] px-4 py-20 text-center sm:px-6 sm:py-28">
-            <div className="mx-auto max-w-[1024px]">
-              <SectionTitle title="편하게 연락 주세요." sub="협업, 협찬, 개발 제안 모두 환영합니다." />
-              <div className="flex flex-wrap justify-center gap-3">
+          {/* ── 8 결승선 (= 연락, 목적별로 바로 보내기) ── */}
+          <section id="contact" className="finish-field on-track scroll-mt-13 relative overflow-hidden px-4 pb-20 text-white sm:px-6 sm:pb-28">
+            <div aria-hidden className="-mx-4 h-[10px] bg-[var(--line)] sm:-mx-6" />
+            <p aria-hidden className="font-display mt-6 select-none whitespace-nowrap text-center text-[17.5vw] leading-[0.82] text-[var(--line)] lg:text-[200px]">
+              FINISH
+            </p>
+            <div className="mx-auto mt-10 max-w-[1024px] sm:mt-14">
+              <h2 className="text-[38px] font-bold leading-[1.08] tracking-[-0.04em] sm:text-[56px]">편하게 연락 주세요.</h2>
+              <p className="mt-3 text-[17px] text-[var(--on-track-2)] sm:text-[21px]">협업, 협찬, 개발 제안 모두 환영합니다.</p>
+              <div className="mt-8 flex flex-wrap gap-3">
                 {CONTACTS.map((c, i) => (
                   <a
                     key={c.label}
                     href={c.href}
                     {...(c.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                    className={i === 0 ? PILL_PRIMARY : PILL_SECONDARY}
+                    className={i === 0 ? PILL_WHITE : PILL_GHOST}
                   >
                     {c.label}
                   </a>
                 ))}
-                <a href={SOCIALS[0].href} target="_blank" rel="noopener noreferrer" className={PILL_SECONDARY}>
+                <a href={SOCIALS[0].href} target="_blank" rel="noopener noreferrer" className={PILL_GHOST}>
                   인스타그램 DM
                 </a>
               </div>
-              <p className="mt-6 text-[15px] text-[var(--secondary)]">{EMAIL}</p>
+              <p className="mt-6 text-[15px] text-[var(--on-track-2)]">{EMAIL}</p>
             </div>
           </section>
         </div>
@@ -225,20 +202,54 @@ export default function Home() {
       <div className="relative z-10">
         <Footer />
       </div>
-    </>
+    </div>
   );
 }
 
-const PILL_PRIMARY =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--accent-fill)] px-6 text-[17px] font-semibold text-white transition hover:bg-[var(--accent-fill-hover)] active:scale-95";
-const PILL_SECONDARY =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--accent)] px-6 text-[17px] font-semibold text-[var(--accent)] transition hover:border-[var(--accent-fill)] hover:bg-[var(--accent-fill)] hover:text-white active:scale-95";
+/** 흰 알약 = 밤 위·트랙 위 모두에서 쓰는 주 버튼. 글씨는 짙은 트랙 파랑. */
+const PILL_WHITE =
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--line)] px-6 text-[17px] font-semibold text-[var(--ink-on-white)] transition hover:bg-white active:scale-95";
+/** 흰 테두리 알약 = 보조 버튼 (트랙 위). */
+const PILL_GHOST =
+  "inline-flex min-h-11 items-center justify-center rounded-full border-2 border-[var(--line)]/85 px-6 text-[17px] font-semibold text-[var(--line)] transition hover:bg-[var(--line)] hover:text-[var(--ink-on-white)] active:scale-95";
 
 function SectionTitle({ title, sub }: { title: string; sub: string }) {
   return (
-    <div className="mb-12 text-center sm:mb-16">
-      <h2 className="text-[34px] font-bold leading-[1.1] tracking-[-0.04em] sm:text-[48px]">{title}</h2>
-      <p className="mt-3 text-[17px] text-[var(--secondary)] sm:text-[21px]">{sub}</p>
+    <div className="mb-8 sm:mb-12">
+      <h2 className="text-[38px] font-bold leading-[1.06] tracking-[-0.04em] sm:text-[56px]">{title}</h2>
+      <p className="mt-3 max-w-[40ch] text-[17px] text-[var(--secondary)] sm:text-[20px]">{sub}</p>
+    </div>
+  );
+}
+
+/**
+ * 첫 화면 트랙 (app/globals.css "밤 트랙 부품"): 원근으로 멀어지는 파랑 트랙 위 레인 6개.
+ * 레인마다 칠한 숫자 → 흰 출발선 → 그 뒤에 선 앱 아이콘(레인 보드와 같은 순서). 아이콘을 누르면 그 앱 상세로 간다.
+ */
+function StartTrack() {
+  return (
+    <div className="start-track mt-auto">
+      <div className="track-plane track-surface">
+        <div className="track-lanes">
+          {LANES.map((item, i) => (
+            <div key={item.name} className="track-lane" style={{ "--i": i } as CSSProperties}>
+              <span aria-hidden className="lane-paint font-display">{i + 1}</span>
+              <span aria-hidden className="stand-shadow" />
+              <Link href={item.href} aria-label={item.name} className="stand">
+                {item.icon ? (
+                  <Image src={item.icon} alt="" width={152} height={152} priority className="block h-auto w-full rounded-[22%] shadow-[0_10px_24px_rgb(3_6_14/0.35)]" />
+                ) : (
+                  <div className="flex aspect-square w-full items-center justify-center rounded-[22%] bg-[var(--line)] text-[var(--track)] shadow-[0_10px_24px_rgb(3_6_14/0.35)]">
+                    <TelegramBotIcon size={34} />
+                  </div>
+                )}
+              </Link>
+            </div>
+          ))}
+          <span aria-hidden className="start-line" />
+        </div>
+      </div>
+      <div aria-hidden className="track-fade" />
     </div>
   );
 }
@@ -267,7 +278,7 @@ function Manifesto() {
                             alt=""
                             width={96}
                             height={96}
-                            className="mr-[0.2em] inline-block size-[1.05em] rounded-[24%] align-[-0.2em] shadow-[0_4px_14px_rgb(11_13_18/0.12)]"
+                            className="mr-[0.2em] inline-block size-[1.05em] rounded-[24%] align-[-0.2em]"
                           />
                         )}
                         {w}
@@ -284,47 +295,45 @@ function Manifesto() {
   );
 }
 
-/** 큰 앱 타일: 아이콘(날아와 앉음) + 이름 + 받기 + 실제 앱 화면이 아래에서 올라와 있다. dark = 어두운 타일. */
-function AppTile({ app, dark }: { app: Project; dark: boolean }) {
+/** 레인 하나 = 위에서 내려다본 파랑 트랙 한 칸(두 레인이 한 판에서 흰 선을 나눠 씀): 칠한 번호, 출발선, 앱(날아와 앉는 아이콘), 받기, 실제 화면. */
+function AppLane({ app, lane }: { app: Project; lane: number }) {
   return (
-    <article
-      className={`land-zone flex flex-col items-center overflow-hidden rounded-[28px] px-8 pt-12 text-center sm:pt-14 ${
-        dark ? "bg-[var(--inverse-bg)] text-[var(--inverse-fg)] ring-1 ring-white/10" : "bg-[var(--card-bg)]"
-      }`}
-    >
-      <div className="icon-land">
-        <ProjectIcon name={app.name} icon={app.icon} size={72} />
-      </div>
-      <h3 className="mt-5 text-[32px] font-bold leading-[1.1] tracking-[-0.04em] sm:text-[40px]">{app.name}</h3>
-      <p className={`mt-2 text-[17px] ${dark ? "text-[var(--inverse-secondary)]" : "text-[var(--secondary)]"}`}>{app.desc}</p>
-      <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-        {app.download && (
-          <a href={app.download} className={PILL_PRIMARY}>
-            무료로 받기<span className="sr-only"> {app.name}</span>
-          </a>
-        )}
-        <Link
-          href={app.href}
-          className={`inline-flex min-h-11 items-center text-[17px] underline-offset-4 hover:underline ${
-            dark ? "text-[var(--accent-on-dark)]" : "text-[var(--accent)]"
-          }`}
-        >
-          자세히 보기<span className="sr-only"> {app.name}</span>
-          <ChevronRight size={18} />
-        </Link>
+    <article className="land-zone relative flex flex-col overflow-hidden border-[var(--line)] [&+&]:border-t-[3px] md:[&+&]:border-l-[3px] md:[&+&]:border-t-0">
+      <div className="relative px-7 pt-5 sm:px-10 sm:pt-7">
+        {/* 레인 앞쪽 바닥에 칠한 번호 + 흰 출발선 (첫 화면 트랙과 같은 문법) */}
+        <span aria-hidden className="font-display block text-[84px] leading-[0.85] text-[var(--line)] sm:text-[112px]">
+          {lane}
+        </span>
+        <div aria-hidden className="-mx-7 mt-4 h-[3px] bg-[var(--line)] sm:-mx-10" />
+        <div className="icon-land mt-8">
+          <ProjectIcon name={app.name} icon={app.icon} size={68} />
+        </div>
+        <h3 className="mt-5 text-[34px] font-bold leading-[1.08] tracking-[-0.04em] sm:text-[40px]">{app.name}</h3>
+        <p className="mt-2 max-w-[24ch] text-[17px] leading-[1.5] text-[var(--on-track-2)]">{app.desc}</p>
+        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          {app.download && (
+            <a href={app.download} className={PILL_WHITE}>
+              무료로 받기<span className="sr-only"> {app.name}</span>
+            </a>
+          )}
+          <Link href={app.href} className="inline-flex min-h-11 items-center text-[17px] font-semibold text-white underline-offset-4 hover:underline">
+            자세히 보기<span className="sr-only"> {app.name}</span>
+            <ChevronRight size={18} aria-hidden />
+          </Link>
+        </div>
       </div>
       {app.shot && (
-        <Phone peek src={app.shot} alt={`${app.name} 실제 화면`} width={720} height={1500} sizes="270px" className="mt-10 w-[68%] max-w-[270px]" />
+        <Phone peek src={app.shot} alt={`${app.name} 실제 화면`} width={720} height={1500} sizes="270px" className="relative mx-auto mt-10 w-[68%] max-w-[270px]" />
       )}
     </article>
   );
 }
 
 /**
- * 웹 서비스 타일: 휴대폰은 글 → 화면 순서로 쌓이고, 넓은 화면은 글 왼쪽·브라우저 창 오른쪽.
- * 앱 타일과 같은 28px 둥근 타일을 쓰되, 화면은 폰이 아니라 창 틀(BrowserFrame)에 담는다.
+ * 웹 서비스 레인: 휴대폰은 글 → 화면 순서로 쌓이고, 넓은 화면은 글 왼쪽·브라우저 창 오른쪽.
+ * 앱 레인과 같은 파랑 트랙이되 가로로 넓은 레인, 화면은 폰이 아니라 창 틀(BrowserFrame)에 담는다.
  */
-function ServiceTile({ service }: { service: Project }) {
+function ServiceLane({ service, lane }: { service: Project; lane: number }) {
   // 사실만 적는다 (pogoview PRODUCT.md 의 기능 설명에서 옮김).
   const facts = [
     "공식 공지 16개 언어판을 매일 모아 한국 시간으로 정리합니다.",
@@ -332,46 +341,46 @@ function ServiceTile({ service }: { service: Project }) {
     "마감까지 남은 시간과 '그래서 뭘 하면 좋은지'를 함께 보여 줍니다.",
   ];
   return (
-    <article className="overflow-hidden rounded-[28px] bg-[var(--card-bg)] ring-1 ring-[var(--card-border)]/55">
-      <div className="grid gap-9 px-6 pt-8 sm:gap-10 sm:px-10 sm:pt-11 lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-12 lg:px-10 lg:py-12">
+    <article className="track-surface on-track relative overflow-hidden border-[3px] border-[var(--line)] text-white">
+      {/* 앱 레인 1·2 와 같은 문법: 레인 앞쪽 바닥에 칠한 번호 + 흰 출발선 */}
+      <div className="px-7 pt-5 sm:px-10 sm:pt-7">
+        <span aria-hidden className="font-display block text-[84px] leading-[0.85] text-[var(--line)] sm:text-[112px]">
+          {lane}
+        </span>
+      </div>
+      <div aria-hidden className="mt-4 h-[3px] bg-[var(--line)]" />
+      <div className="relative grid gap-9 px-7 pt-8 sm:gap-10 sm:px-10 lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-12 lg:pb-12">
         <div>
-          <div className="flex items-center gap-4">
-            <ProjectIcon name={service.name} icon={service.icon} size={60} />
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <h3 className="text-[26px] font-bold leading-tight tracking-[-0.03em] sm:text-[32px]">{service.name}</h3>
-                <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--accent)]">
-                  {service.status}
-                </span>
-              </div>
-              <p className="mt-1 text-[13px] text-[var(--secondary)]">pogo.lbh939.com · 무료 · 설치 없음</p>
-            </div>
+          <ProjectIcon name={service.name} icon={service.icon} size={60} />
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h3 className="text-[32px] font-bold leading-tight tracking-[-0.04em] sm:text-[36px]">{service.name}</h3>
+            <span className="inline-flex min-h-7 items-center rounded-full border-2 border-[var(--line)]/80 px-2.5 text-[12px] font-semibold">
+              {service.status}
+            </span>
           </div>
+          <p className="mt-1 text-[14px] text-[var(--on-track-2)]">pogo.lbh939.com · 무료 · 설치 없음</p>
 
-          <p className="mt-6 text-[16px] leading-[1.65] text-[var(--secondary)] sm:text-[17px]">
+          <p className="mt-6 max-w-[42ch] text-[16px] leading-[1.65] text-[var(--on-track-2)] sm:text-[17px]">
             포켓몬 GO를 하면서 여러 사이트를 오가며 일정을 찾는 게 불편해서 만들었습니다. 지금은 제가 아침에 가장 먼저 여는 페이지입니다.
           </p>
 
-          <ul className="mt-6 space-y-2.5">
+          <ul className="mt-6 max-w-[46ch] space-y-2.5">
             {facts.map((fact) => (
               <li key={fact} className="flex gap-3 text-[15px] leading-[1.55] sm:text-[16px]">
-                <span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
+                <span aria-hidden className="mt-[0.55em] h-[3px] w-3 shrink-0 bg-[var(--line)]" />
                 {fact}
               </li>
             ))}
           </ul>
 
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 pb-9 sm:pb-10 lg:pb-0">
-            <a href={service.live} target="_blank" rel="noopener noreferrer" className={PILL_PRIMARY}>
+            <a href={service.live} target="_blank" rel="noopener noreferrer" className={PILL_WHITE}>
               {service.name} 열기
-              <ArrowUpRight size={18} className="ml-1.5" />
+              <ArrowUpRight size={18} aria-hidden className="ml-1.5" />
             </a>
-            <Link
-              href={service.href}
-              className="inline-flex min-h-11 items-center text-[17px] text-[var(--accent)] underline-offset-4 hover:underline"
-            >
+            <Link href={service.href} className="inline-flex min-h-11 items-center text-[17px] font-semibold text-white underline-offset-4 hover:underline">
               자세히 보기<span className="sr-only"> {service.name}</span>
-              <ChevronRight size={18} />
+              <ChevronRight size={18} aria-hidden />
             </Link>
           </div>
         </div>
@@ -385,7 +394,7 @@ function ServiceTile({ service }: { service: Project }) {
             width={780}
             height={1688}
             sizes="100vw"
-            className="max-h-[440px] overflow-hidden sm:hidden"
+            className="max-h-[440px] overflow-hidden rounded-b-none sm:hidden"
           />
         )}
         <BrowserFrame
@@ -395,7 +404,7 @@ function ServiceTile({ service }: { service: Project }) {
           width={1800}
           height={931}
           sizes="(min-width: 1024px) 500px, 100vw"
-          className="hidden sm:block"
+          className="hidden sm:mb-10 sm:block lg:mb-0"
         />
       </div>
     </article>

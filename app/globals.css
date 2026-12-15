@@ -8,6 +8,8 @@
    - 주조색 하나: 코발트 #1858D8 (러닝뷰 앱 아이콘에서 뽑은 파랑)
    - 검정·회색은 코발트가 아주 살짝 섞인 색 (순수 검정·순수 흰색은 쓰지 않음)
    - 글꼴: 원티드 산스(한글·본문·제목) + Archivo(로고) — app/layout.tsx 에서 불러옴
+   - 홈(/)만 '밤 트랙' 세계(.night, 2026-12-16): 밤 남색 바탕 + 트랙 파랑 면 + 흰 레인 선.
+     색은 GANGHA STUDIO 로고에서 뽑음 (바탕 #03060E, 파랑 #185CFD). 아래 "밤 트랙" 블록.
    ───────────────────────────────────────────────────────────── */
 :root {
   --background: #fcfcfd;
@@ -62,6 +64,36 @@
   --device: #1c1f27;
 }
 
+/* 밤 트랙 (= 홈 전용 세계). 홈 맨 바깥 <div class="dark night"> 에 붙어 머리글·바닥글까지 같은 밤 색이 된다.
+   두 잉크만 쓴다: 트랙 파랑(--track) 과 레인 선 흰색(--line). 앱 아이콘·실제 화면만 자기 색을 가진다. */
+.night {
+  --background: #03060e;
+  --foreground: #f4f6fb;
+  --secondary: #a7b0c4;
+  --tertiary: #5d6680;
+  --card-bg: #0a1020;
+  --card-border: #1c2540;
+  --section-bg: #060b18;
+  --accent: #8fb0ff;
+  --accent-hover: #b3c9ff;
+  --accent-fill: #185cfd;
+  --accent-fill-hover: #2a6bff;
+  --accent-soft: rgb(24 92 253 / 0.16);
+  --inverse-bg: #03060e;
+  --inverse-fg: #f4f6fb;
+  --inverse-secondary: #a7b0c4;
+  --accent-on-dark: #8fb0ff;
+  --nav-bg: rgb(3 6 14 / 0.8);
+  /* 트랙 파랑 위 흰 글씨 5.3:1, 트랙 위 작은 글씨도 흰색(알갱이 무늬 포함 4.5:1 넘게), 흰 버튼 위 파랑 글씨 8.6:1 */
+  --track: #185cfd;
+  --line: #f4f6fb;
+  --on-track-2: #ffffff;
+  --ink-on-white: #0c3bc4;
+  background: var(--background);
+  color: var(--foreground);
+}
+.dark.night { --on-track-2: #ffffff; }
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -82,7 +114,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   /* 브라우저가 그리는 부분(체크박스·스크롤바·입력 커서)도 브랜드 색으로. */
   accent-color: var(--accent-fill);
   caret-color: var(--accent);
@@ -128,30 +159,43 @@ h1, h2, h3, h4, h5, h6 {
    1 첫 화면: 멈춘 채 제목과 폰이 작아지며 물러나고, 둥근 회색 시트가 덮음
    2 선언문: 고정된 문장이 한 단어씩 또렷해지고 뒤에서 코발트 빛이 번짐
    3 앱 아이콘: 크게 날아와 제자리에 앉음 / 목록은 떠오름
-   4 만든 앱 코스: 고정된 어두운 무대에서 선이 그려지고, 선이 닿을 때마다
-     만든 것이 하나씩 켜지며 "만든 것" 숫자가 0 → 5
+   1' 출발선(홈 첫 화면): 레인 선이 그어지고 앱이 일어서며, 스크롤하면 트랙 표시가 다가온다
+   4 레인 보드: 고정된 밤 무대에서 레인마다 파랑 불이 차례로 켜지며 "만든 것" 숫자가 0 → 13(앱 6 + 작은 도구 7, LaneBoard 가 --n 으로 넘김)
    5 소개 사진 벽: 한 장이 화면을 채웠다가 물러나며 3줄 사진 벽이 되고, 옆으로 흘러 최근 사진까지
    6 머리글 진행 막대: 페이지를 얼마나 내렸는지
    - 움직임 줄이기 설정 사용자, 스크롤 연동을 지원하지 않는 브라우저(파이어폭스 등)는
      긴 고정 구역 없이 완성된 모습이 그대로 보인다.
    ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 @property --built {
   syntax: "<integer>";
   inherits: false;
-  initial-value: 5;
+  initial-value: 6;
 }
-.built-count { counter-reset: built var(--built); }
+.built-count { --built: var(--n, 6); counter-reset: built var(--built); }
 .built-count::before { content: counter(built); }
 
-/* 선언문 뒤 빛 = 코발트 한 색만, 두 겹의 부드러운 원 (흐림 필터 없이 그라데이션만). */
+/* 선언문 뒤 빛 = 위에서 내려오는 투광등 한 줄기 (트랙 파랑, 흐림 필터 없이 그라데이션만). */
 .manifesto-glow {
   background:
-    radial-gradient(closest-side at 38% 44%, rgb(24 88 216 / 0.2), transparent),
-    radial-gradient(closest-side at 64% 60%, rgb(122 162 255 / 0.22), transparent);
+    radial-gradient(closest-side at 50% 38%, rgb(24 92 253 / 0.26), transparent),
+    radial-gradient(closest-side at 50% 62%, rgb(143 176 255 / 0.12), transparent);
 }
 
-/* 코스 선 = pathLength 1 기준. 기본은 다 그려진 상태. */
-.route-line { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+/* 레인 보드 한 줄 = 뒤에 트랙 파랑 바닥(기본은 켜진 상태). */
+.lane-row { position: relative; isolation: isolate; }
+.lane-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--track);
+  background-image: var(--grain);
+  transform-origin: 0 50%;
+}
 /* 소개 사진 벽 = 3줄 × --cols 칸(4:5, 칸 수는 사진 수 ÷ 3). 사진 높이 = (고정 무대 높이 - 위아래 여백 8rem - 링크 자리 3.75rem - 줄 사이 2칸) ÷ 3.
    기본(움직임 없음)은 화면보다 넓으면 옆으로 넘겨 보는 목록. */
 .photo-run {
@@ -180,6 +224,127 @@ h1, h2, h3, h4, h5, h6 {
   --my: calc(var(--mr) * (var(--ch) + var(--gap)) + var(--ch) / 2);
 }
 .photo-wall > figure { scroll-snap-align: start; }
+
+/* ── 밤 트랙 부품 ── */
+html:has(.night),
+body:has(.night) { background: #03060e; }
+:root {
+  /* 우레탄 트랙의 아주 옅은 알갱이 (흰 점, 투명도 낮게) */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.font-display {
+  font-family: var(--font-display), "Wanted Sans Variable", sans-serif;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+}
+.track-surface { background-color: var(--track); background-image: var(--grain); }
+/* 파랑 트랙 위에서는 초점 테두리를 흰 선으로 (기본 하늘색은 파랑 위에서 잘 안 보임). */
+.on-track :focus-visible { outline-color: var(--line); }
+
+/* 첫 화면 출발선: 원근으로 멀어지는 트랙 판(평면) 위에 레인 6개.
+   판은 아래 끝을 축으로 눕혀서(rotateX) 아래 끝이 화면 폭 그대로 남고, 위로 갈수록 멀어진다.
+   앱 아이콘(.stand)은 판 위에 다시 세워(반대로 회전) 출발선 뒤에 선 것처럼 보인다. */
+.start-track {
+  --tilt: 66deg;
+  --lanes-w: min(92vw, 880px);
+  position: relative;
+  height: clamp(280px, 42svh, 500px);
+  perspective: 560px;
+  perspective-origin: 50% 0%;
+  overflow: hidden;
+}
+.track-plane {
+  position: absolute;
+  left: -160%;
+  right: -160%;
+  bottom: 0;
+  height: 320%;
+  transform-origin: 50% 100%;
+  transform: rotateX(var(--tilt));
+  transform-style: preserve-3d;
+}
+.track-lanes {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--lanes-w) / 2);
+  width: var(--lanes-w);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  transform-style: preserve-3d;
+}
+.track-lane {
+  position: relative;
+  transform-style: preserve-3d;
+  /* 레인 안 짧은 흰 표시(허들 자리) = 스크롤하면 다가온다 */
+  background: linear-gradient(to bottom, rgb(244 246 251 / 0.45) 0 7px, transparent 7px) center 0 / 24% 190px repeat-y;
+}
+.track-lane::before,
+.track-lane:last-child::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 4px;
+  background: var(--line);
+  transform-origin: 50% 100%;
+}
+.track-lane:last-child::after { left: auto; right: -2px; }
+.lane-paint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  text-align: center;
+  color: var(--line);
+  font-size: clamp(64px, 9vw, 120px);
+  line-height: 1;
+}
+.start-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 140px;
+  height: 9px;
+  background: var(--line);
+}
+.stand {
+  position: absolute;
+  left: 50%;
+  bottom: 158px;
+  width: min(76%, 84px);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) rotateX(calc(-1 * var(--tilt)));
+}
+.stand-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 146px;
+  width: min(72%, 86px);
+  height: 26px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(3 6 14 / 0.42), transparent);
+}
+/* 먼 쪽은 밤 속으로 사라지고, 위에서 투광등 빛이 흐리게 내려온다. */
+.track-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgb(143 176 255 / 0.18), transparent 70%),
+    linear-gradient(to bottom, var(--background) 0%, var(--background) 4%, rgb(3 6 14 / 0.62) 30%, transparent 64%);
+}
+
+/* 결승선 구역: 레인 선이 깔린 파랑 면 */
+.finish-field {
+  background-color: var(--track);
+  background-image:
+    linear-gradient(to right, rgb(244 246 251 / 0.28) 0 3px, transparent 3px),
+    var(--grain);
+  background-size: calc(100% / 6) 100%, auto;
+}
 .scroll-progress { display: none; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
@@ -189,10 +354,14 @@ h1, h2, h3, h4, h5, h6 {
 /* 아직 켜지지 않은 단어도 큰 글자 대비 3:1 이상 (= 스크롤 전에도 읽힌다). */
 @keyframes word-on { from { opacity: 0.52; filter: blur(1.5px); } }
 @keyframes icon-land { from { transform: translateY(-45%) scale(1.9) rotate(-8deg); } }
-@keyframes draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes lane-draw { from { transform: scaleY(0); } }
+@keyframes stand-up { from { transform: translateX(-50%) rotateX(0deg); opacity: 0; } }
+@keyframes run-marks { to { background-position-y: 760px; } }
+@keyframes flood { from { transform: scaleX(0); } }
+@keyframes lane-text { from { opacity: 0.55; } }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.92); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(20px); } }
-@keyframes built-up { from { --built: 0; } to { --built: 5; } }
+@keyframes built-up { from { --built: 0; } to { --built: var(--n, 6); } }
 /* 사진 벽: 첫 사진이 무대 한가운데로 와서 4배 커진 상태 → 제자리. 흐르기: 벽의 오른쪽 끝이 화면 오른쪽에 닿을 때까지. */
 @keyframes wall-zoom {
   from {
@@ -209,6 +378,17 @@ h1, h2, h3, h4, h5, h6 {
   .hero-in > :nth-child(2) { animation-delay: 0.1s; }
   .hero-in > :nth-child(3) { animation-delay: 0.2s; }
   .hero-in > :nth-child(4) { animation-delay: 0.3s; }
+
+  /* 1 출발선: 레인 선이 앞에서 멀리 그어지고, 앱이 하나씩 일어선다 */
+  .track-lane::before,
+  .track-lane:last-child::after {
+    animation: lane-draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.15s + var(--i) * 0.06s);
+  }
+  .stand {
+    animation: stand-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.55s + var(--i) * 0.09s);
+  }
 
   @supports (animation-timeline: view()) {
     .reveal {
@@ -249,30 +429,39 @@ h1, h2, h3, h4, h5, h6 {
     /* 3 앱 아이콘 (= 카드가 화면에 들어오는 동안 제자리로) */
     .land-zone { view-timeline-name: --land; }
     .icon-land {
+      transform-origin: 0 100%;
       animation: icon-land linear both;
       animation-timeline: --land;
-      animation-range: entry 30% cover 50%;
+      animation-range: entry 10% entry 100%;
     }
 
-    /* 4 만든 앱 코스 (선이 그려지는 구간 = contain 8%~78%, 코스 컴포넌트의 DRAW_START/SPAN 과 맞춤) */
-    .route { view-timeline-name: --route; }
-    .route-line,
-    .built-count {
-      animation-timeline: --route;
-      animation-range: contain 8% contain 78%;
-      animation-fill-mode: both;
+    /* 1 출발선: 스크롤하면 레인 안 표시가 다가온다 (= 트랙을 달리는 느낌) */
+    .track-lane {
+      animation: run-marks linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 130svh;
     }
-    .route-line { animation-name: draw; animation-timing-function: linear; }
-    /* 숫자는 선이 20%·40%… 지점(= 만든 것 하나)에 닿을 때마다 1씩 오른다. */
-    .built-count { animation-name: built-up; animation-timing-function: steps(5, jump-end); }
-    .route-stop {
-      animation: pop cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-timeline: --route;
+
+    /* 4 레인 보드 (불이 켜지는 구간 = contain 8%~78%, components/LaneBoard.tsx 의 START/SPAN 과 맞춤) */
+    .board { view-timeline-name: --board; }
+    .built-count {
+      animation: built-up steps(var(--n, 6), jump-end) both;
+      animation-timeline: --board;
+      animation-range: contain 8% contain 78%;
+    }
+    .lane-row::before {
+      animation: flood linear both;
+      animation-timeline: --board;
       animation-range: contain var(--a) contain var(--b);
     }
-    .route-after {
+    .lane-row > a {
+      animation: lane-text linear both;
+      animation-timeline: --board;
+      animation-range: contain var(--a) contain var(--b);
+    }
+    .board-after {
       animation: fade-up linear both;
-      animation-timeline: --route;
+      animation-timeline: --board;
       animation-range: contain 82% contain 90%;
     }
 
@@ -393,4 +582,36 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--card-border);
   border-radius: 12px;
   color: var(--secondary);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   삥랩 링크 페이지(/lab) = 휴대폰이 다크 모드여도 늘 밝게 (2026-12-16 병하 "삥랩은 재미있게, 밝은 느낌").
+   크림 바탕에 레몬·민트·하늘 빛이 번지고, 실험 도구가 둥둥 떠 있다.
+   ───────────────────────────────────────────────────────────── */
+.lab-bright {
+  color-scheme: light;
+  --background: #fffaf0;
+  --foreground: #16181d;
+  --secondary: #5f6470;
+  --tertiary: #8a8f9b;
+  --card-bg: #ffffff;
+  --card-border: #e8e2d4;
+  --section-bg: #fffaf0;
+  --accent: #1858d8;
+  --accent-fill: #1858d8;
+  color: var(--foreground);
+  background:
+    radial-gradient(60% 320px at 8% 0%, #fff0a0, transparent),
+    radial-gradient(55% 300px at 96% 60px, #c6f2de, transparent),
+    radial-gradient(50% 260px at 50% 230px, #dbe8ff, transparent),
+    var(--background);
+}
+html:has(.lab-bright),
+body:has(.lab-bright) { background: #fffaf0; color-scheme: light; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-float { animation: lab-float 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+}
+@keyframes lab-float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-7px) rotate(6deg); }
 }
