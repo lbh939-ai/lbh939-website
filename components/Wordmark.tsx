@@ -1,3 +1,4 @@
+// 지금은 화면에서 안 씀 (2026-12-16 링크 페이지 로고를 GANGHA STUDIO 로 바꿈). bbing_he 로고 원본으로 남겨 둔다.
 import { Archivo } from "next/font/google";
 
 // 로고 글꼴 = Archivo 한 가족. A 는 똑바른 굵은 소문자, C 는 기울이고 폭을 좁힌 대문자

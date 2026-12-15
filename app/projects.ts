@@ -1,5 +1,3 @@
-import type { LogoColor, LogoShape } from "@/components/Wordmark";
-
 /**
  * 메인 페이지(/)·인스타 링크 페이지(/links)·봇 상세 페이지가 함께 쓰는 프로젝트 목록 (단일 출처).
  * 문구는 사실만 적는다: 출시·운영 여부와 기능은 각 프로젝트 저장소에서 확인한 내용이다.
@@ -132,8 +130,3 @@ export const CONTACTS = [
   { label: "개발 제안", note: "외주, 개발 협업", href: `mailto:${EMAIL}?subject=${encodeURIComponent("[개발 제안]")}` },
   { label: "앱 문의", note: "카카오톡 채널 @quantapp", href: KAKAO_CHANNEL },
 ];
-
-// 인스타 링크 페이지 로고. 그때그때 어울리는 걸로 바꿔 쓴다.
-//   shape: "A"(미니멀 소문자) | "C"(스포티 기울임 대문자)
-//   color: "dark" | "light" | "gradient" | "blue" | "neon"   (예: 대회 주간엔 C + neon)
-export const LOGO: { shape: LogoShape; color: LogoColor } = { shape: "A", color: "dark" };

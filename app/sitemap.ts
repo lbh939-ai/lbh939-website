@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${base}/`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 1 },
     { url: `${base}/links`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/lab`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/quantapp`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/telegram-bot`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/kakao-bot`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.7 },

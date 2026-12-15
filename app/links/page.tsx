@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
-import { Wordmark } from "@/components/Wordmark";
 import { ProjectIcon } from "@/components/ProjectIcon";
-import { APPS, SERVICES, BOTS, LAB, SOCIALS, CONTACTS, LOGO } from "../projects";
+import { APPS, SERVICES, BOTS, LAB, SOCIALS, CONTACTS } from "../projects";
 
 export const metadata: Metadata = {
   title: { absolute: "bbing_he | 앱 만들고 달리는 1인 개발자" },
@@ -34,9 +34,18 @@ export default function LinksPage() {
       <div className="mx-auto max-w-[440px]">
         {/* ── 프로필 ── */}
         <header className="hero-in flex flex-col items-center text-center">
-          <Wordmark size={104} shape={LOGO.shape} color={LOGO.color} />
-          <h1 className="mt-5 text-[26px] font-bold tracking-[-0.03em]">임병하</h1>
-          <p className="mt-1 text-[15px] text-[var(--secondary)]">앱 만들고 달리는 1인 개발자</p>
+          {/* 실명은 크게 쓰지 않는다 (2026-12-16 병하 결정: 로고 = GANGHA STUDIO). */}
+          <h1>
+            <Image
+              src="/brand/gangha-studio.png"
+              alt="GANGHA STUDIO"
+              width={236}
+              height={81}
+              priority
+              className="rounded-[20px] ring-1 ring-black/5 dark:ring-white/10"
+            />
+          </h1>
+          <p className="mt-4 text-[15px] text-[var(--secondary)]">앱 만들고 달리는 1인 개발자</p>
         </header>
 
         {/* ── 러닝뷰 (= 가장 크게) ── */}
