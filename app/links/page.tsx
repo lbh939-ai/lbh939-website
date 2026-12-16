@@ -135,7 +135,7 @@ export default function LinksPage() {
         {/* ── 다른 채널 ── */}
         <ul className="mt-8 grid grid-cols-2 gap-2">
           {SOCIALS.map((s) => (
-            <li key={s.href}>
+            <li key={s.href} className="last:odd:col-span-2">
               <a
                 href={s.href}
                 className="flex min-h-14 flex-col items-center justify-center rounded-[18px] bg-[var(--card-bg)] px-3 py-2 text-[14px]"
