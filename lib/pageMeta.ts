@@ -23,7 +23,7 @@ export function buildPageMetadata({
   description: string;
   /** 사이트 안 경로. 예: "/quantapp" (항상 "/" 로 시작) */
   path: string;
-  /** 루트 title 템플릿("%s | lbh939")을 쓰지 않고 title 을 그대로 쓸 때 true. */
+  /** 루트 title 템플릿("%s | 강하스튜디오")을 쓰지 않고 title 을 그대로 쓸 때 true. */
   absoluteTitle?: boolean;
   ogType?: "website" | "profile" | "article";
 }): Metadata {
@@ -36,7 +36,7 @@ export function buildPageMetadata({
       title,
       description,
       url,
-      siteName: "lbh939",
+      siteName: "강하스튜디오",
       locale: "ko_KR",
       type: ogType,
     },

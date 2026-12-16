@@ -15,7 +15,7 @@ export function buildDownloadMetadata({
   url: string;
 }): Metadata {
   return {
-    // 사이트 제목 템플릿("%s — lbh939")을 우회해 지정 문구 그대로 사용.
+    // 사이트 제목 템플릿("%s | 강하스튜디오")을 우회해 지정 문구 그대로 사용.
     title: { absolute: title },
     description,
     // 다운로드 리다이렉트용 유틸 페이지 → 색인 제외(OG 미리보기는 색인과 무관하게 동작).
@@ -26,7 +26,7 @@ export function buildDownloadMetadata({
       type: "website",
       locale: "ko_KR",
       url,
-      siteName: "lbh939",
+      siteName: "강하스튜디오",
     },
     twitter: {
       card: "summary_large_image",

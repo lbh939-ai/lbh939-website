@@ -10,5 +10,5 @@ export const contentType = OG_CONTENT_TYPE;
 const BOT = BOTS.find((b) => b.href === "/trump-bot")!;
 
 export default async function OpengraphImage() {
-  return renderTextOgImage({ title: BOT.name, subtitle: BOT.desc, tag: "lbh939 · 운영 중인 봇" });
+  return renderTextOgImage({ title: BOT.name, subtitle: BOT.desc });
 }

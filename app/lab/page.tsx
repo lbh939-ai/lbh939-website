@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: "profile",
     locale: "ko_KR",
     url: "https://lbh939.com/lab",
-    siteName: "lbh939",
+    siteName: "강하스튜디오",
   },
   alternates: { canonical: "https://lbh939.com/lab" },
 };
