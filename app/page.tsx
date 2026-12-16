@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "1인 개발 스튜디오 강하스튜디오의 포트폴리오. 주식 AI 분석 앱 '퀀트뷰', 러닝 앱 '러닝뷰', 포켓몬 GO 이벤트 서비스 '포고뷰'와 봇들을 소개합니다.",
   path: "/",
-  // 루트 layout 의 title 템플릿("%s | lbh939")이 두 번 붙지 않게 그대로 쓴다.
+  // 루트 layout 의 title 템플릿("%s | 강하스튜디오")이 두 번 붙지 않게 그대로 쓴다.
   absoluteTitle: true,
 });
 

@@ -7,15 +7,15 @@ import { ProjectIcon } from "@/components/ProjectIcon";
 import { APPS, SERVICES, BOTS, LAB, SOCIALS, CONTACTS } from "../projects";
 
 export const metadata: Metadata = {
-  title: { absolute: "bbing_he | 앱 만들고 달리는 1인 개발자" },
-  description: "퀀트뷰·러닝뷰를 만든 1인 개발자 bbing_he 의 앱, 봇, 지금 만들고 있는 것, 연락처를 한곳에 모았습니다.",
+  title: { absolute: "강하스튜디오 | 직접 쓰려고 만드는 1인 개발 스튜디오" },
+  description: "퀀트뷰·러닝뷰를 만든 1인 개발 스튜디오 강하스튜디오의 앱, 봇, 지금 만들고 있는 것, 연락처를 한곳에 모았습니다.",
   openGraph: {
-    title: "bbing_he | 앱 만들고 달리는 1인 개발자",
+    title: "강하스튜디오 | 직접 쓰려고 만드는 1인 개발 스튜디오",
     description: "앱, 봇, 지금 만들고 있는 것, 연락처를 한곳에 모았습니다.",
     type: "profile",
     locale: "ko_KR",
     url: "https://lbh939.com/links",
-    siteName: "lbh939",
+    siteName: "강하스튜디오",
   },
   // 같은 페이지가 여러 주소(중복 호스트)로 잡히지 않게 정본 주소를 밝힌다.
   alternates: { canonical: "https://lbh939.com/links" },

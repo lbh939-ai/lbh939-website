@@ -11,5 +11,5 @@ const BOT = BOTS.find((b) => b.href === "/telegram-bot")!;
 
 export default async function OpengraphImage() {
   // 설명은 app/projects.ts 의 desc 그대로 (새 문구를 만들지 않는다).
-  return renderTextOgImage({ title: BOT.name, subtitle: BOT.desc, tag: "lbh939 · 운영 중인 봇" });
+  return renderTextOgImage({ title: BOT.name, subtitle: BOT.desc });
 }

@@ -12,6 +12,8 @@ import { TARGETS } from "@/app/download/targets";
 
 const SITE_URL = "https://lbh939.com";
 const SITE_NAME = "lbh939";
+/** 검색 결과에 보이는 사이트 이름 (= og:site_name). 실명·아이디 대신 스튜디오 이름. */
+const STUDIO_NAME = "강하스튜디오";
 /** 스토어 개발자명 = App Store 등록명(BYEONGHA LIM). 표기가 갈리지 않게 한 번만 적는다. */
 const PERSON_NAME = "임병하";
 const GITHUB_URL = "https://github.com/lbh939-ai";
@@ -41,7 +43,8 @@ export function website(): JsonLd {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: SITE_NAME,
+    name: STUDIO_NAME,
+    alternateName: "GANGHA STUDIO",
     url: SITE_URL,
     inLanguage: "ko-KR",
     author: { "@type": "Person", name: PERSON_NAME },
