@@ -9,3 +9,6 @@ export const contentType = OG_CONTENT_TYPE;
 export default async function Image() {
   return renderHomeOgImage();
 }
+
+// 정적 사이트(output: export)라 빌드 때 한 번 만든다.
+export const dynamic = "force-static";

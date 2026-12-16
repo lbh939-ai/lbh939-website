@@ -13,3 +13,6 @@ export default async function OpengraphImage() {
   // 설명은 app/projects.ts 의 desc 그대로 (새 문구를 만들지 않는다).
   return renderTextOgImage({ title: BOT.name, subtitle: BOT.desc });
 }
+
+// 정적 사이트(output: export)라 빌드 때 한 번 만든다.
+export const dynamic = "force-static";

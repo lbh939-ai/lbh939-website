@@ -26,3 +26,6 @@ export default async function OpengraphImage() {
     accent: "#0064FF",
   });
 }
+
+// 정적 사이트(output: export)라 빌드 때 한 번 만든다.
+export const dynamic = "force-static";

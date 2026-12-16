@@ -12,3 +12,6 @@ const BOT = BOTS.find((b) => b.href === "/kakao-bot")!;
 export default async function OpengraphImage() {
   return renderTextOgImage({ title: BOT.name, subtitle: BOT.desc });
 }
+
+// 정적 사이트(output: export)라 빌드 때 한 번 만든다.
+export const dynamic = "force-static";

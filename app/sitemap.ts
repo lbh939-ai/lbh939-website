@@ -28,3 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/account-delete`, lastModified: LEGAL_UPDATED, changeFrequency: "yearly", priority: 0.3 },
   ];
 }
+
+// 정적 사이트(output: export)라 빌드 때 한 번 만든다.
+export const dynamic = "force-static";
