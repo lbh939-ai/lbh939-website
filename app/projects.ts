@@ -132,7 +132,7 @@ export const LAB: { name: string; desc: string; status: string }[] = [
 export const SOCIALS = [
   { label: "Instagram", handle: "@bbing_he", href: "https://www.instagram.com/bbing_he/" },
   { label: "삥랩 (앱 연구소)", handle: "@bbing_lab", href: "https://www.instagram.com/bbing_lab/" },
-  { label: "러닝 계정", handle: "@run_bbing_he", href: "https://www.instagram.com/run_bbing_he/" },
+  { label: "러닝 계정", handle: "@bbing_run", href: "https://www.instagram.com/bbing_run/" },
   { label: "Threads", handle: "@bbing_he", href: "https://www.threads.com/@bbing_he" },
   { label: "TikTok", handle: "@bbing__he", href: "https://www.tiktok.com/@bbing__he" },
 ];
