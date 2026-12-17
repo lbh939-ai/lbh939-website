@@ -21,7 +21,7 @@ web
 ## Operating Context
 - 홈(lbh939.com)과 인스타 프로필 링크 페이지(lbh939.com/links, `/link` 도 이동)가 따로 있다.
 - 앱 다운로드는 `/download/quantview`, `/download/runningview` 스마트 링크(기기에 맞는 스토어로 이동)를 쓴다.
-- main 브랜치에 올리면 Vercel 이 자동 배포한다.
+- 호스팅은 Cloudflare Pages(2026-12-17부터): main 에 올린 뒤 `npm run deploy` 로 배포한다(push 만으로는 배포되지 않음).
 
 ## Capabilities and Constraints
 - 출시: 퀀트뷰(한국·미국 주식 AI 분석·히트맵·공포지수·가격 알림, App Store·Google Play), 러닝뷰(마라톤 일정·실시간 대회 응원·크루 관리, App Store·Google Play).

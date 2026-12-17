@@ -37,8 +37,10 @@ npm run lint        # ESLint 검증
 
 ## 배포 흐름
 
-- main 브랜치 push 시점 = Vercel 자동 배포 진행
-- 도메인 = `lbh939.com` + `www.lbh939.com` (= 가비아 DNS → Vercel)
+- 호스팅 = **Cloudflare Pages** 프로젝트 `lbh939-website` (2026-12-17부터. 그전 Vercel — 무료 팀이 요청 한도로 정지됨)
+- 배포 = main 에 push 한 뒤 `npm run deploy` (정적 내보내기 `out/` → `wrangler pages deploy`). push 만으로는 배포되지 않는다
+- 도메인 = `lbh939.com` + `www.lbh939.com` (DNS = Cloudflare, 가비아는 등록만)
+- 정적 내보내기(`output: "export"`)라 Vercel 로 되돌려도 그대로 돈다(`vercel.json` 유지)
 
 ## 디자인 시스템
 
